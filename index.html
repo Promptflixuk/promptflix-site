@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta name="promptflix-api" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PromptFlix</title>
 <meta name="claude:search" content="Home page for PromptFlix, a service that makes a short film from what a viewer types. It looks like a streaming app: a photographic banner with a box to describe your own film, genre buttons that swap a three-by-three grid of eight example film posters and a make-your-own tile, questions and answers, and a waitlist sign-up.">
@@ -89,6 +90,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 
 .sheet{position:fixed;inset:0;z-index:20;background:#000000b8;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
 .sheet[hidden]{display:none}
+[hidden]{display:none!important}
 .sheetbox{position:relative;background:#181818;border-radius:8px;max-width:850px;width:100%;overflow:hidden;box-shadow:0 10px 40px #000}
 .shead{position:relative;aspect-ratio:16/8;background:#000}
 .shead img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -110,6 +112,20 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .beats .n{font-size:22px;color:var(--dim);text-align:center}
 .beats b{display:block;margin-bottom:3px}.beats .d{color:#d2d2d2;font-size:15px}.beats .t{color:var(--dim);font-size:14px;white-space:nowrap}
 .note{font-size:14px;color:var(--dim);margin:18px 0 0}
+.len{display:flex;gap:8px;margin:12px 0 4px}
+.len button{flex:1;min-height:52px;border:1px solid #ffffff40;border-radius:4px;background:#1f1f22;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.len button b{display:block;font-size:17px}
+.len button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.payrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.payrow input{flex:1 1 220px;min-height:52px;padding:0 14px;border-radius:4px;border:1px solid #ffffff40;background:#111;color:#fff;font:400 16px Inter,sans-serif}
+.payrow button{flex:1 1 220px;min-height:52px;border:0;border-radius:4px;background:var(--pink);color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
+.payrow button:disabled{opacity:.6;cursor:wait}
+.logl{font-size:17px;margin:4px 0 0}
+.myf{display:grid;gap:16px}
+.myf article{background:#222;border-radius:6px;padding:16px}
+.myf h3{font-size:20px;margin-bottom:6px}
+.myf video{width:100%;border-radius:4px;margin-top:10px;background:#000}
+.myf a.dl{display:inline-block;margin-top:10px;color:#fff;background:var(--pink);padding:10px 16px;border-radius:4px;text-decoration:none;font-weight:600}
 .acct{padding:56px clamp(16px,4vw,48px) 32px}
 .acct h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
 .acct>p{color:#ddd;margin:0 0 20px}
@@ -132,8 +148,9 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 <body>
 <header class="pad" id="hdr">
  <a class="logo" href="#top" aria-label="PromptFlix home"><b>PROMPT</b>FLIX</a>
- <nav><a href="#top">Home</a><a href="#pick">Genres</a><a href="#faq">How it works</a></nav>
+ <nav><a href="#top">Home</a><a href="#pick">Genres</a><a href="#faq">How it works</a><a href="#myfilms" id="myLink" hidden>My films</a></nav>
  <button type="button" class="signup" id="openSignup">Sign up</button>
+ <button type="button" class="signup" id="myBtn" hidden>My films</button>
  <a class="join" href="#join">Join waitlist</a>
 </header>
 
@@ -188,13 +205,25 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
   <div class="sbody">
    <div class="meta" id="sheetMeta"></div>
    <p class="syn" id="sheetPremise"></p>
+   <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="3" aria-pressed="true"><b>3 minutes</b>£11.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 minutes</b>£39.99</button></div>
    <div id="planArea" hidden>
+    <p class="logl" id="sheetLog" hidden></p>
     <div class="prog"><i id="progBar"></i></div>
     <p class="status" id="progText"></p>
     <ol class="beats" id="sheetBeats"></ol>
-    <p class="note">This is the story plan for your film. Turning it into video is the part we're building now.</p>
+    <p class="note" id="planNote">This is the story plan for your film. Turning it into video is the part we're building now.</p>
+    <form class="payrow" id="payForm" hidden><input type="email" id="payEmail" placeholder="Email for your receipt" aria-label="Email for your receipt" autocomplete="email" required><button type="submit" id="payBtn">Pay and make my film</button></form>
+    <p class="status" id="payMsg" aria-live="polite"></p>
    </div>
   </div>
+ </div>
+</div>
+
+<div id="filmsSheet" class="sheet" hidden>
+ <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="filmsTitle">
+  <button type="button" class="x" id="closeFilms" aria-label="Close">×</button>
+  <div class="sbody" style="padding-top:28px"><h2 id="filmsTitle" style="margin-bottom:16px">My films</h2><div class="myf" id="myFilms"></div>
+  <p class="note">Your films are kept on this device. Keep this page's link to find them again.</p></div>
  </div>
 </div>
 
@@ -257,34 +286,95 @@ const genresReady=fetch('genres.json').then(r=>r.json()).then(j=>G=j.genres).cat
 const fallback=[{at:0,name:'Opening',goal:'Meet the hero.'},{at:.25,name:'Problem',goal:'Trouble arrives.'},{at:.5,name:'Struggle',goal:'Things get worse.'},{at:.8,name:'Climax',goal:'The big moment.'},{at:.95,name:'Ending',goal:'How it all turns out.'}];
 const mins=x=>{const m=Math.floor(x),s=Math.round((x-m)*60);return m+':'+String(s).padStart(2,'0');};
 let timers=[],lastFocus=null,current=null;
+const API=(document.querySelector('meta[name=promptflix-api]')?.content||'').replace(/\/$/,'');
+const PRICE={3:'£11.99',10:'£39.99'};
+let minutes=3,preview=null;
+const setLen=m=>{minutes=m;document.querySelectorAll('#lenPick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+ const t=$('sheetMeta').querySelector('.mins');if(t)t.textContent=m+' min';};
+$('lenPick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLen(+b.dataset.m);});
 const openFilm=(f,make)=>{
- timers.forEach(clearTimeout);timers=[];current=f;
+ timers.forEach(clearTimeout);timers=[];current=f;preview=null;
  if($('sheet').hidden)lastFocus=document.activeElement;
  $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
- $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span>10 min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
+ $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
  $('sheetPremise').textContent=f[2].replace(/\.$/,'')+'.';
- $('planArea').hidden=true;$('sheetMake').hidden=false;
+ $('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('sheetLog').hidden=true;$('payMsg').textContent='';
  $('sheet').hidden=false;document.body.style.overflow='hidden';$('closeSheet').focus();
  if(make)makeFilm();
 };
+const showBeats=(rows,total)=>{
+ $('sheetBeats').innerHTML=rows.map((b,i)=>`<li><span class="n">${i+1}</span><span><b></b><span class="d"></span></span><span class="t">${mins(b.at*total)}–${mins((rows[i+1]?.at??1)*total)}</span></li>`).join('');
+ const lis=[...$('sheetBeats').children];
+ lis.forEach((li,i)=>{li.querySelector('b').textContent=rows[i].name;li.querySelector('.d').textContent=rows[i].goal;});
+ return lis;
+};
 const makeFilm=async()=>{
- const f=current;$('sheetMake').hidden=true;$('planArea').hidden=false;
+ const f=current;$('sheetMake').hidden=true;$('lenPick').hidden=true;$('planArea').hidden=false;
  $('progBar').style.width='0';$('progText').textContent='Writing your story…';$('sheetBeats').innerHTML='';
+ if(API)return makePreview(f);
  await genresReady;
  const beats=(G&&G[f[1]]?G[f[1]].beats:fallback);
- $('sheetBeats').innerHTML=beats.map((b,i)=>`<li><span class="n">${i+1}</span><span><b></b><span class="d"></span></span><span class="t">${mins(b.at*10)}–${mins((beats[i+1]?.at??1)*10)}</span></li>`).join('');
- const lis=[...$('sheetBeats').children];
- lis.forEach((li,i)=>{li.querySelector('b').textContent=beats[i].name;li.querySelector('.d').textContent=beats[i].goal;});
+ const lis=showBeats(beats,minutes);
  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
  lis.forEach((li,i)=>timers.push(setTimeout(()=>{li.classList.add('on');$('progBar').style.width=((i+1)/lis.length*100)+'%';$('progText').textContent=i+1<lis.length?`Writing your story · part ${i+1} of ${lis.length}`:'Story plan ready';},fast?0:400*(i+1))));
 };
+const makePreview=async f=>{
+ $('progText').textContent='Writing your story… this takes about 20 seconds';
+ $('progBar').style.transition='width 20s linear';requestAnimationFrame(()=>$('progBar').style.width='90%');
+ try{
+  const r=await fetch(API+'/previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:f[2],genre:f[1],minutes})});
+  const pv=await r.json();if(!r.ok)throw new Error(pv.detail||'error');
+  if(current!==f)return;
+  preview=pv;$('progBar').style.transition='width .3s';$('progBar').style.width='100%';
+  $('sheetTitle').textContent=pv.title||f[0];
+  if(pv.poster)$('sheetImg').src=API+pv.poster;
+  $('sheetLog').textContent=pv.logline||'';$('sheetLog').hidden=!pv.logline;
+  const n=pv.plan.length||1;
+  showBeats(pv.plan.map((s,i)=>({at:i/n,name:s.beat,goal:s.action})),pv.minutes).forEach(li=>li.classList.add('on'));
+  $('progText').textContent='Your free preview is ready';
+  $('planNote').textContent=`This is your free preview. Pay to turn it into a ${pv.minutes}-minute film. You'll find it in My films while it's being made.`;
+  $('payBtn').textContent=`Pay ${PRICE[pv.minutes]||'£'+(pv.price_pence/100).toFixed(2)} and make my film`;
+  $('payForm').hidden=false;
+ }catch(e){$('progBar').style.transition='';$('progBar').style.width='0';
+  $('progText').textContent=/^(Sorry|That)/.test(e.message)?e.message:'Sorry, that didn’t work. Please try again in a moment.';$('sheetMake').hidden=false;$('lenPick').hidden=false;}
+};
+const saved=()=>{try{return JSON.parse(localStorage.getItem('pf_films')||'[]')}catch{return[]}};
+const showMy=()=>{$('myLink').hidden=false;$('myBtn').hidden=false;$('openSignup').hidden=true;};
+const save=x=>{const l=saved().filter(y=>y.id!==x.id);l.unshift(x);localStorage.setItem('pf_films',JSON.stringify(l.slice(0,50)));showMy();};
+$('payForm').addEventListener('submit',async e=>{e.preventDefault();if(!preview)return;
+ $('payBtn').disabled=true;$('payMsg').textContent='Opening secure payment…';
+ try{const r=await fetch(`${API}/orders/${preview.id}/checkout`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('payEmail').value})});
+  const c=await r.json();if(!r.ok)throw new Error(c.detail||'error');
+  save({id:preview.id,title:preview.title,minutes:preview.minutes});location.href=c.checkout_url;}
+ catch(err){$('payBtn').disabled=false;$('payMsg').textContent=/^Sorry/.test(err.message)?err.message:'Sorry, the payment page didn’t open. Please try again.';}});
+let filmsTimer=null;
+const statusText=o=>o.film_ready?'Ready to watch':o.status==='awaiting_payment'?'Waiting for payment':o.status==='failed'?'Something went wrong. We’re on it, and you won’t pay twice.':o.status==='preview'?'Not paid yet':`Making your film · ${o.shots_done} of ${o.shots_total||'…'} shots`;
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const loadFilms=async()=>{
+ const l=saved();if(!l.length){$('myFilms').innerHTML='<p>No films yet. Pick a genre and make one.</p>';return;}
+ let busy=false;
+ const rows=await Promise.all(l.map(x=>fetch(`${API}/orders/${x.id}`).then(r=>r.ok?r.json():null).catch(()=>null)));
+ $('myFilms').innerHTML=l.map((x,i)=>{const o=rows[i];if(o&&!o.film_ready&&o.status!=='failed')busy=true;
+  const v=o?.film_ready?`<video controls preload="metadata" src="${API}/films/${x.id}/video"></video><a class="dl" href="${API}/films/${x.id}/video" download>Download</a>`:'';
+  return `<article><h3>${esc(o?.title||x.title)}</h3><div class="status">${x.minutes} min · ${o?esc(statusText(o)):'Checking…'}</div>${v}</article>`;}).join('');
+ clearTimeout(filmsTimer);if(busy&&!$('filmsSheet').hidden)filmsTimer=setTimeout(loadFilms,15000);
+};
+const openFilms=()=>{$('filmsSheet').hidden=false;document.body.style.overflow='hidden';$('closeFilms').focus();loadFilms();};
+const closeFilms=()=>{clearTimeout(filmsTimer);$('filmsSheet').hidden=true;document.body.style.overflow='';};
+$('myLink').addEventListener('click',e=>{e.preventDefault();openFilms();});
+$('myBtn').addEventListener('click',openFilms);
+$('closeFilms').addEventListener('click',closeFilms);
+$('filmsSheet').addEventListener('click',e=>{if(e.target===$('filmsSheet'))closeFilms();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('filmsSheet').hidden)closeFilms();});
+if(API){if(saved().length)showMy();
+ const q=new URLSearchParams(location.search);if(q.get('order')){history.replaceState(null,'',location.pathname);openFilms();}}
 const close=()=>{timers.forEach(clearTimeout);$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus();};
 $('closeSheet').addEventListener('click',close);
 $('sheetMake').addEventListener('click',makeFilm);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close();});
 $('ask').addEventListener('submit',e=>{e.preventDefault();const p=$('prompt').value.trim()||$('prompt').placeholder;const g=$('genre').value;
- openFilm(['Your film',g,p,'','','','','',g==='horror'?'hero':posterSlug(FILMS[g][0][0])],true);});
+ openFilm(['Your film',g,p,'','','','','',g==='horror'?'hero':posterSlug(FILMS[g][0][0])],!API);});
 const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
 $('joinForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('joinMsg');
  if(location.hostname.endsWith('claude.ai')||location.protocol==='file:'){msg.textContent='This is a preview, so nothing was sent. The waitlist works on promptflix.co.uk.';return;}
