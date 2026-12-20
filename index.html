@@ -203,17 +203,13 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
   <button type="button" class="x" id="closeAcct" aria-label="Close">×</button>
   <form class="acct" id="acctForm">
    <h2 id="acctTitle">Create your account</h2>
-   <p>Pick how you'd like to pay, then add your details.</p>
-   <fieldset class="plans">
-    <legend>Choose a plan</legend>
-    <label class="plan"><input type="radio" name="plan" value="monthly" checked><b>Monthly</b><span>A set number of films each month. Cancel any time.</span></label>
-    <label class="plan"><input type="radio" name="plan" value="payg"><b>Pay as you go</b><span>Buy films one at a time, when you want them.</span></label>
-   </fieldset>
+   <p>Add your details. You'll see the price before you make each film.</p>
+   <div class="plan" style="border-color:var(--pink);box-shadow:0 0 0 1px var(--pink);margin-bottom:20px;cursor:default"><b>Pay per film</b><span>Pay only when you make a film. No subscription, nothing to cancel.</span></div>
    <label class="f" for="acctName">Your name</label>
    <input type="text" id="acctName" autocomplete="name" required>
    <label class="f" for="acctEmail">Email address</label>
    <input type="email" id="acctEmail" autocomplete="email" required>
-   <button type="submit" class="go">Continue to payment ›</button>
+   <button type="submit" class="go">Create account ›</button>
    <div id="acctMsg" aria-live="polite"></div>
    <p class="note">Card payments will be handled by Stripe, a secure payment company, so PromptFlix never sees your card number. Prices will be shown before you pay.</p>
   </form>
