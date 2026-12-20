@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptFlix</title>
+<meta name="claude:search" content="Home page for PromptFlix, a service that makes a short film from what a viewer types. It looks like a streaming app: a photographic banner with a box to describe your own film, genre buttons that swap a grid of seven example film posters, questions and answers, and a waitlist sign-up.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f0f10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PromptFlix">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Inter:wght@400;500;600&family=Anton&family=Oswald:wght@500&family=Bowlby+One&family=Playfair+Display:ital,wght@1,700&family=Orbitron:wght@700&family=Libre+Baskerville&family=Bebas+Neue&family=Cormorant+Garamond:wght@700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f10;--panel:#1c1c1f;--ink:#f5f5f1;--dim:#a3a3a3;--pink:#ff2d75}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+@media(max-width:900px){html{scroll-snap-type:y mandatory;scroll-padding-top:0}.page{scroll-snap-align:start;min-height:100vh;min-height:100svh}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{margin:0;font-family:Archivo,'Arial Narrow',sans-serif;font-weight:800;font-stretch:70%;line-height:1.02}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+header{position:fixed;top:0;left:0;right:0;z-index:10;height:64px;display:flex;align-items:center;gap:24px;background:linear-gradient(#000000c0,#00000000);transition:background .3s}
+header.solid{background:var(--bg)}
+.logo{font-family:Archivo,sans-serif;font-size:32px;font-weight:900;font-stretch:62%;color:#fff;text-decoration:none}.logo b{color:var(--pink);font-weight:900}
+header nav{display:flex;gap:20px}
+header nav a{text-decoration:none;font-size:14px;color:#e5e5e5}
+.join{margin-left:auto;font:600 14px Inter,sans-serif;background:var(--pink);color:#fff;border-radius:4px;padding:0 16px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
+
+@media(min-width:901px){.bill{min-height:min(86vh,700px)}}
+.bill{position:relative;display:flex;align-items:flex-end;padding-top:96px;padding-bottom:40px}
+.bill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.bill::before{content:"";position:absolute;inset:0;background:linear-gradient(77deg,#000000e0 0%,#00000080 45%,#00000000 72%),linear-gradient(0deg,var(--bg) 0%,#0f0f1000 35%)}
+.billtext{position:relative;max-width:640px}
+.eyebrow{color:var(--pink);font-weight:600;font-size:15px;margin:0 0 10px}
+h1{font-size:clamp(44px,7vw,72px)}
+.lead{font-size:clamp(17px,1.6vw,19px);margin:14px 0 22px;max-width:56ch;color:#e8e8e8;text-shadow:0 1px 8px #0009}
+.askbox{display:flex;align-items:center;gap:8px;background:#000000b8;border:1px solid #ffffff4d;border-radius:4px;padding:4px 4px 4px 14px}
+.askbox:focus-within{border-color:#fff}
+.askbox input{flex:1;min-height:46px;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;outline:none}
+.askbox input::placeholder{color:#8c8c8c}
+.askbox select{min-height:46px;background:#2a2a2d;color:var(--ink);border:0;border-radius:4px;font:16px Inter,sans-serif;padding:0 10px}
+.askbox button{min-height:46px;padding:0 18px;border:0;border-radius:4px;background:var(--pink);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+
+.pick{padding-top:28px}
+@media(max-width:900px){.pick{padding-top:80px;padding-bottom:20px;display:flex;flex-direction:column;justify-content:center}}
+.pick h2{font-family:Inter,sans-serif;font-stretch:100%;font-weight:600;font-size:clamp(19px,1.7vw,22px);margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:14px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:4px;border:1px solid #ffffff40;background:#1c1c1f;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:#fff}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.poster{border:0;padding:0;background:var(--panel);border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .2s;aspect-ratio:2/3}
+.poster:hover,.poster:focus-visible{transform:scale(1.05);z-index:1}
+.poster svg{display:block;width:100%;height:100%}
+.own{border:1px dashed #ffffff66;background:#141416;border-radius:4px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center;font:600 15px Inter,sans-serif;aspect-ratio:2/3}
+.own:hover{border-color:var(--pink);color:var(--pink)}
+.own span:first-child{font-size:34px;font-weight:300;line-height:1;color:var(--pink)}
+.gnote{color:var(--dim);font-size:14px;margin:10px 0 0}
+
+.faq{margin-top:64px;padding-top:56px;padding-bottom:56px;border-top:8px solid #232326}
+.faq h2,.cta h2{font-size:clamp(32px,4.5vw,48px);text-align:center;margin-bottom:24px}
+.faq details{max-width:860px;margin:0 auto 8px;background:#2d2d2d}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-size:clamp(18px,2vw,22px);display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:32px;line-height:.7;font-weight:300}
+.faq details[open] summary::after{content:"×"}
+.faq details p{margin:0;padding:18px 24px 22px;font-size:17px;border-top:1px solid var(--bg)}
+.cta{text-align:center;padding-bottom:64px}
+.cta p{font-size:18px;margin:0 0 14px}
+.cta form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:640px;margin:0 auto}
+.cta input{flex:1 1 260px;min-height:56px;background:#161616b3;border:1px solid #808080;border-radius:4px;color:var(--ink);font:16px Inter,sans-serif;padding:0 16px}
+.cta button{min-height:56px;padding:0 26px;border:0;border-radius:4px;background:var(--pink);color:#fff;font:600 19px Inter,sans-serif;cursor:pointer}
+#joinMsg{min-height:1.5em;margin-top:10px;color:#ddd}
+footer{border-top:8px solid #232326;padding-top:40px;padding-bottom:48px;color:var(--dim);font-size:14px}
+footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px}
+
+.sheet{position:fixed;inset:0;z-index:20;background:#000000b8;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.sheet[hidden]{display:none}
+.sheetbox{position:relative;background:#181818;border-radius:8px;max-width:850px;width:100%;overflow:hidden;box-shadow:0 10px 40px #000}
+.shead{position:relative;aspect-ratio:16/8;background:#000}
+.shead img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.shead::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#181818,#18181800 60%)}
+.shead .in{position:absolute;left:clamp(16px,4vw,48px);bottom:16px;right:16px;z-index:1}
+.shead h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-stretch:100%;font-size:clamp(32px,6vw,56px);text-transform:uppercase;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px 0 18px;border:0;border-radius:4px;font:600 17px Inter,sans-serif;cursor:pointer;background:#fff;color:#000}
+.btn svg{width:22px;height:22px}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#181818;color:#fff;font-size:24px;cursor:pointer}
+.sbody{padding:4px clamp(16px,4vw,48px) 32px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;color:#ddd;margin-bottom:8px}
+.meta .new{color:var(--pink);font-weight:600}.meta .box{border:1px solid #ffffff80;padding:0 6px;font-size:13px}
+.syn{font-size:17px;margin:0 0 8px}
+.prog{height:4px;background:#ffffff22;margin:16px 0 6px}.prog i{display:block;height:100%;width:0;background:var(--pink);transition:width .3s}
+.status{font-size:14px;color:var(--dim);margin:0 0 4px}
+.beats{list-style:none;margin:0;padding:0}
+.beats li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid #404040;opacity:.25;transition:opacity .3s}
+.beats li.on{opacity:1}
+.beats .n{font-size:22px;color:var(--dim);text-align:center}
+.beats b{display:block;margin-bottom:3px}.beats .d{color:#d2d2d2;font-size:15px}.beats .t{color:var(--dim);font-size:14px;white-space:nowrap}
+.note{font-size:14px;color:var(--dim);margin:18px 0 0}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){header nav{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{flex-wrap:wrap;padding:8px}.askbox input{flex-basis:100%}.askbox select,.askbox button{flex:1}.grid{gap:6px}.own{font-size:13px}.own span:first-child{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.poster:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="pad" id="hdr">
+ <a class="logo" href="#top" aria-label="PromptFlix home">PROMPT<b>FLIX</b></a>
+ <nav><a href="#top">Home</a><a href="#pick">Genres</a><a href="#faq">How it works</a></nav>
+ <a class="join" href="#join">Join waitlist</a>
+</header>
+
+<main id="top">
+<section class="bill pad page">
+ <img src="photos/hero.jpg" alt="">
+ <div class="billtext">
+  <p class="eyebrow">Your film, made tonight</p>
+  <h1>Be your own director.</h1>
+  <p class="lead">Say what you want to watch, and we make it. Type a premise and PromptFlix writes, shoots and scores a short film just for you. Horror shorts first.</p>
+  <form class="askbox" id="ask">
+   <input id="prompt" aria-label="Describe the film you want" placeholder="A haunted lighthouse on a stormy night">
+   <select id="genre" aria-label="Genre"></select>
+   <button type="submit">Make my film</button>
+  </form>
+ </div>
+</section>
+
+<section class="pick pad page" id="pick">
+ <h2>Pick a genre</h2>
+ <div class="chips" id="chips" role="group" aria-label="Genre"></div>
+ <div class="grid" id="grid" aria-live="polite"></div>
+ <p class="gnote">Tap a poster to make that film, or make your own.</p>
+</section>
+
+<div class="page last">
+<section class="faq pad" id="faq">
+ <h2>Questions</h2>
+ <div id="faqList"></div>
+</section>
+
+<section class="cta pad" id="join">
+ <p>Want to make your first film? Leave your email and we'll let you know when it's ready.</p>
+ <form id="joinForm" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="waitlist"><p hidden><label>Leave this empty <input name="bot-field"></label></p><input id="email" name="email" type="email" required placeholder="Email address" aria-label="Email address"><button type="submit">Join the waitlist ›</button></form>
+ <div id="joinMsg" aria-live="polite"></div>
+</section>
+
+<footer class="pad">
+ <div>Questions? Get in touch at hello@promptflix.co.uk</div>
+ <ul><li>About PromptFlix</li><li>How it works</li><li>Privacy</li><li>Terms</li></ul>
+ <div>PromptFlix · promptflix.co.uk</div>
+</footer>
+</div>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+ <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <button type="button" class="x" id="closeSheet" aria-label="Close">×</button>
+  <div class="shead"><img id="sheetImg" alt=""><div class="in"><h2 id="sheetTitle"></h2>
+   <button class="btn" type="button" id="sheetMake"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>Make it</button></div></div>
+  <div class="sbody">
+   <div class="meta" id="sheetMeta"></div>
+   <p class="syn" id="sheetPremise"></p>
+   <div id="planArea" hidden>
+    <div class="prog"><i id="progBar"></i></div>
+    <p class="status" id="progText"></p>
+    <ol class="beats" id="sheetBeats"></ol>
+    <p class="note">This is the story plan for your film. Turning it into video is the part we're building now.</p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script src="posters.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const names={horror:'Horror',thriller:'Thriller',comedy:'Comedy',romance:'Romance',scifi:'Sci-fi',drama:'Drama',action:'Action',mystery:'Mystery',fantasy:'Fantasy'};
+const rating={horror:'15',thriller:'15',comedy:'12',romance:'12',scifi:'12',drama:'12',action:'15',mystery:'12',fantasy:'PG'};
+const photo=f=>'photos/'+(f[8]||posterSlug(f[0]))+'.jpg';
+let genre='horror';
+
+$('chips').innerHTML=Object.entries(names).map(([k,v])=>`<button type="button" class="chip" data-g="${k}" aria-pressed="false">${v}</button>`).join('');
+$('genre').innerHTML=Object.entries(names).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+const show=g=>{
+ genre=g;
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g===g));
+ $('grid').innerHTML=FILMS[g].map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}">${posterSvg(f,g+i)}</button>`).join('')+
+  `<button type="button" class="own" id="ownTile"><span>+</span><span>Your own ${names[g].toLowerCase()} idea</span></button>`;
+ $('genre').value=g;
+};
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.g);});
+$('grid').addEventListener('click',e=>{
+ if(e.target.closest('#ownTile')){$('genre').value=genre;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);return;}
+ const b=e.target.closest('.poster');if(b)openFilm(FILMS[genre][b.dataset.i]);
+});
+$('genre').addEventListener('change',()=>show($('genre').value));
+
+const faq=[
+ ['What is PromptFlix?','You describe a film you’d like to watch, and PromptFlix writes it, films it with AI and adds voices and music. You get a short film made just for you.'],
+ ['How long are the films?','We’re starting with ten-minute shorts. Longer films will follow as the technology improves.'],
+ ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
+ ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
+ ['How much will it cost?','We’ll share pricing before launch. People on the waitlist hear first.'],
+ ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
+];
+$('faqList').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+let G=null;
+const genresReady=fetch('genres.json').then(r=>r.json()).then(j=>G=j.genres).catch(()=>null);
+const fallback=[{at:0,name:'Opening',goal:'Meet the hero.'},{at:.25,name:'Problem',goal:'Trouble arrives.'},{at:.5,name:'Struggle',goal:'Things get worse.'},{at:.8,name:'Climax',goal:'The big moment.'},{at:.95,name:'Ending',goal:'How it all turns out.'}];
+const mins=x=>{const m=Math.floor(x),s=Math.round((x-m)*60);return m+':'+String(s).padStart(2,'0');};
+let timers=[],lastFocus=null,current=null;
+const openFilm=(f,make)=>{
+ timers.forEach(clearTimeout);timers=[];current=f;
+ if($('sheet').hidden)lastFocus=document.activeElement;
+ $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
+ $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span>10 min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
+ $('sheetPremise').textContent=f[2].replace(/\.$/,'')+'.';
+ $('planArea').hidden=true;$('sheetMake').hidden=false;
+ $('sheet').hidden=false;document.body.style.overflow='hidden';$('closeSheet').focus();
+ if(make)makeFilm();
+};
+const makeFilm=async()=>{
+ const f=current;$('sheetMake').hidden=true;$('planArea').hidden=false;
+ $('progBar').style.width='0';$('progText').textContent='Writing your story…';$('sheetBeats').innerHTML='';
+ await genresReady;
+ const beats=(G&&G[f[1]]?G[f[1]].beats:fallback);
+ $('sheetBeats').innerHTML=beats.map((b,i)=>`<li><span class="n">${i+1}</span><span><b></b><span class="d"></span></span><span class="t">${mins(b.at*10)}–${mins((beats[i+1]?.at??1)*10)}</span></li>`).join('');
+ const lis=[...$('sheetBeats').children];
+ lis.forEach((li,i)=>{li.querySelector('b').textContent=beats[i].name;li.querySelector('.d').textContent=beats[i].goal;});
+ const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ lis.forEach((li,i)=>timers.push(setTimeout(()=>{li.classList.add('on');$('progBar').style.width=((i+1)/lis.length*100)+'%';$('progText').textContent=i+1<lis.length?`Writing your story · part ${i+1} of ${lis.length}`:'Story plan ready';},fast?0:400*(i+1))));
+};
+const close=()=>{timers.forEach(clearTimeout);$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus();};
+$('closeSheet').addEventListener('click',close);
+$('sheetMake').addEventListener('click',makeFilm);
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close();});
+$('ask').addEventListener('submit',e=>{e.preventDefault();const p=$('prompt').value.trim()||$('prompt').placeholder;const g=$('genre').value;
+ openFilm(['Your film',g,p,'','','','','',g==='horror'?'hero':posterSlug(FILMS[g][0][0])],true);});
+const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
+$('joinForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('joinMsg');
+ if(location.hostname.endsWith('claude.ai')||location.protocol==='file:'){msg.textContent='This is a preview, so nothing was sent. The waitlist works on promptflix.co.uk.';return;}
+ msg.textContent='Adding you…';
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'waitlist',email:$('email').value,'bot-field':f.querySelector('[name=bot-field]').value}).toString()});
+  if(!r.ok)throw 0;msg.textContent='Thanks, you’re on the list. We’ll email you when you can make your first film.';f.reset();}
+ catch{msg.textContent='Sorry, that didn’t go through. Please try again in a moment.';}});
+show('horror');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#prompt,#genre,#email').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
