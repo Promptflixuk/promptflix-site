@@ -243,11 +243,11 @@ $('genre').addEventListener('change',()=>show($('genre').value));
 
 const faq=[
  ['What is PromptFlix?','You describe a film you’d like to watch, and PromptFlix writes it, films it with AI and adds voices and music. You get a short film made just for you.'],
- ['How long are the films?','We’re starting with ten-minute shorts. Longer films will follow as the technology improves.'],
+ ['How long are the films?','Pick a 3-minute or a 10-minute film. Longer films will follow as the technology improves.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
  ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. You can also download it and share it, on YouTube or anywhere else, to show people what you’ve made. Downloaded films carry a small PromptFlix logo in the corner.'],
- ['How much will it cost?','We’ll share pricing before launch. People on the waitlist hear first.'],
+ ['How much will it cost?','A 3-minute film is £11.99 and a 10-minute film is £39.99. Want to change a scene? Reshoots are £4.49 per minute changed. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
 $('faqList').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
