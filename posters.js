@@ -8,7 +8,8 @@ window.FILMS = {
     ["The Flatmate", "horror", "The new flatmate never sleeps, and never blinks", "Rent is cheap for a reason.", "#120e15", "#3c2e47", "#ffd3e4", "window"],
     ["The 2:14", "horror", "The last bus home takes a route that isn’t on the map", "Stay in your seat.", "#0a0a0f", "#28283a", "#ffe066", "bus"],
     ["Hollow Wood", "horror", "Four friends camp in a wood that moves at night", "The trees were closer this morning.", "#08100b", "#22402a", "#e2ffd8", "forest"],
-    ["Nursery", "horror", "A baby monitor picks up a voice answering back", "Someone else is listening.", "#0e0f12", "#33363f", "#b8f2ff", "monitor"]
+    ["Nursery", "horror", "A baby monitor picks up a voice answering back", "Someone else is listening.", "#0e0f12", "#33363f", "#b8f2ff", "monitor"],
+    ["The Night Shift", "horror", "A hospital porter finds a ward that isn't on any floor plan", "Some patients never leave.", "#0b1214", "#2c3d40", "#d8f0ff", "window"]
   ],
   thriller: [
     ["Cold Exchange", "thriller", "A courier realises the package she carries is a bomb, and the clock is running", "Deliver it. Or else.", "#0c1014", "#2c3e4c", "#ff4d3a", "city"],
@@ -17,7 +18,8 @@ window.FILMS = {
     ["Fifteen Floors", "thriller", "Strangers stuck in a lift realise one of them planned it", "", "#0c1014", "#2c3e4c", "#ff4d3a", "city"],
     ["Black Box", "thriller", "An air crash investigator finds the cockpit recording has been edited", "", "#0c1014", "#2c3e4c", "#ff4d3a", "city"],
     ["Witness", "thriller", "A teenager films a crime on her phone, and the wrong people find out", "", "#0c1014", "#2c3e4c", "#ff4d3a", "city"],
-    ["Tailgate", "thriller", "On an empty motorway at night, a driver can't lose the car behind her", "", "#0c1014", "#2c3e4c", "#ff4d3a", "city"]
+    ["Tailgate", "thriller", "On an empty motorway at night, a driver can't lose the car behind her", "", "#0c1014", "#2c3e4c", "#ff4d3a", "city"],
+    ["The Lodger", "thriller", "A widow takes in a lodger who knows too much about her late husband", "He paid in cash. And in secrets.", "#0c1014", "#2a3440", "#ffd27a", "city"]
   ],
   comedy: [
     ["Best Man, Worst Day", "comedy", "A best man loses the rings, the groom and the wedding cake, in that order", "He had one job. He had several, actually.", "#ffcf3a", "#ff8f3a", "#ffffff", "cake"],
@@ -26,7 +28,8 @@ window.FILMS = {
     ["Two Left Feet", "comedy", "A clumsy dad enters a dance contest to impress his daughter", "", "#ffcf3a", "#ff8f3a", "#ffffff", "cake"],
     ["Wrong Holiday", "comedy", "A family boards the wrong flight and lands in Iceland in shorts", "", "#ffcf3a", "#ff8f3a", "#ffffff", "cake"],
     ["Driving Test", "comedy", "A nervous learner's examiner is having an even worse day than him", "", "#ffcf3a", "#ff8f3a", "#ffffff", "cake"],
-    ["The Parrot Knows", "comedy", "House-sitting a neighbour's parrot that repeats all their secrets", "", "#ffcf3a", "#ff8f3a", "#ffffff", "cake"]
+    ["The Parrot Knows", "comedy", "House-sitting a neighbour's parrot that repeats all their secrets", "", "#ffcf3a", "#ff8f3a", "#ffffff", "cake"],
+    ["Open Mic Night", "comedy", "A shy accountant signs up for stand-up to win back his ex", "Tough crowd.", "#1a0f05", "#6a3a12", "#ffd84a", "cake"]
   ],
   romance: [
     ["Platform Seven", "romance", "Two strangers keep missing the same train, and each other", "Some trains are worth waiting for.", "#2a1020", "#b04a5a", "#ffd9b8", "platform"],
@@ -35,7 +38,8 @@ window.FILMS = {
     ["Snowed In", "romance", "Two rivals get stranded at a Highland hotel on Christmas Eve", "", "#2a1020", "#b04a5a", "#ffd9b8", "platform"],
     ["Letters to Lisbon", "romance", "A woman finds her grandmother's love letters and follows them", "", "#2a1020", "#b04a5a", "#ffd9b8", "platform"],
     ["The Plus One", "romance", "Hired as a fake wedding date, he forgets he's pretending", "", "#2a1020", "#b04a5a", "#ffd9b8", "platform"],
-    ["Summer at Seaview", "romance", "A lifeguard and a tourist have one summer to decide", "", "#2a1020", "#b04a5a", "#ffd9b8", "platform"]
+    ["Summer at Seaview", "romance", "A lifeguard and a tourist have one summer to decide", "", "#2a1020", "#b04a5a", "#ffd9b8", "platform"],
+    ["The Last Ferry Home", "romance", "Two strangers miss the last ferry and spend one night on an island", "One night. One island. No ferry.", "#1a0d14", "#6a3046", "#ffc2d6", "boat"]
   ],
   scifi: [
     ["Signal from Europa", "scifi", "A lone engineer on an ice moon receives a reply to a message nobody sent", "We were never the first to call.", "#02040e", "#14306e", "#9fdcff", "planet"],
@@ -44,7 +48,8 @@ window.FILMS = {
     ["The Last Gardener", "scifi", "A robot looks after the final greenhouse on a dying Earth", "", "#02040e", "#14306e", "#9fdcff", "planet"],
     ["Colony Nine", "scifi", "Settlers on Mars find footprints that aren't theirs", "", "#02040e", "#14306e", "#9fdcff", "planet"],
     ["Upload", "scifi", "A dying man tests a service that copies his mind", "", "#02040e", "#14306e", "#9fdcff", "planet"],
-    ["Static Sky", "scifi", "Every satellite goes dark at once, except one", "", "#02040e", "#14306e", "#9fdcff", "planet"]
+    ["Static Sky", "scifi", "Every satellite goes dark at once, except one", "", "#02040e", "#14306e", "#9fdcff", "planet"],
+    ["Dark Orbit", "scifi", "A lone repair engineer on a space station hears knocking from outside the hull", "Nobody else is up here.", "#050a18", "#1c2d5a", "#9fd8ff", "planet"]
   ],
   drama: [
     ["Paper Boats", "drama", "A father and daughter rebuild their life after the flood takes their home", "Start again. Together.", "#f2a65a", "#4a6a8a", "#fff4dc", "boat"],
@@ -53,7 +58,8 @@ window.FILMS = {
     ["Half Time", "drama", "A Sunday league coach gets one last chance with his estranged son", "", "#f2a65a", "#4a6a8a", "#fff4dc", "boat"],
     ["Grandad's Allotment", "drama", "A boy and his grandfather grow one last harvest together", "", "#f2a65a", "#4a6a8a", "#fff4dc", "boat"],
     ["The Interview", "drama", "A refugee doctor's job interview could change everything", "", "#f2a65a", "#4a6a8a", "#fff4dc", "boat"],
-    ["Northern Lights", "drama", "Two sisters scatter their mum's ashes in Norway", "", "#f2a65a", "#4a6a8a", "#fff4dc", "boat"]
+    ["Northern Lights", "drama", "Two sisters scatter their mum's ashes in Norway", "", "#f2a65a", "#4a6a8a", "#fff4dc", "boat"],
+    ["The Choir", "drama", "A struggling mining town forms a choir to save its closing school", "Every voice counts.", "#14110c", "#4a3e2a", "#ffe2a8", "city"]
   ],
   action: [
     ["Overrun", "action", "An off-duty paramedic must get a witness across a city under siege", "One road out. No way back.", "#1a0c06", "#8a2a0a", "#ffb02e", "blast"],
@@ -62,7 +68,8 @@ window.FILMS = {
     ["Red Line", "action", "A tube driver has to stop a runaway train", "", "#1a0c06", "#8a2a0a", "#ffb02e", "blast"],
     ["The Courier", "action", "A motorbike courier carries the only proof of a cover-up", "", "#1a0c06", "#8a2a0a", "#ffb02e", "blast"],
     ["Night Market", "action", "An undercover officer is spotted in a crowded night market", "", "#1a0c06", "#8a2a0a", "#ffb02e", "blast"],
-    ["Free Fall", "action", "A skydiving instructor discovers her parachute has been cut", "", "#1a0c06", "#8a2a0a", "#ffb02e", "blast"]
+    ["Free Fall", "action", "A skydiving instructor discovers her parachute has been cut", "", "#1a0c06", "#8a2a0a", "#ffb02e", "blast"],
+    ["Rooftop Run", "action", "A parkour courier is chased across the city's rooftops with stolen evidence", "Don't look down.", "#0f0a08", "#4a2414", "#ff9a3c", "city"]
   ],
   mystery: [
     ["The Ashcombe Affair", "mystery", "A country house, a missing heir and seven guests with something to hide", "Everyone had a reason.", "#0d1110", "#3a4a44", "#f5e6b0", "manor"],
@@ -71,7 +78,8 @@ window.FILMS = {
     ["The Empty Frame", "mystery", "A gallery guard is blamed when a masterpiece vanishes", "", "#0d1110", "#3a4a44", "#f5e6b0", "manor"],
     ["Low Tide", "mystery", "A tide reveals a car that went missing in 1987", "", "#0d1110", "#3a4a44", "#f5e6b0", "manor"],
     ["The Locked Library", "mystery", "A professor is found dead in a room locked from inside", "", "#0d1110", "#3a4a44", "#f5e6b0", "manor"],
-    ["Final Round", "mystery", "A village pub quiz ends with one contestant dead", "", "#0d1110", "#3a4a44", "#f5e6b0", "manor"]
+    ["Final Round", "mystery", "A village pub quiz ends with one contestant dead", "", "#0d1110", "#3a4a44", "#f5e6b0", "manor"],
+    ["The Silent Bell", "mystery", "A village church bell rings at midnight, but the tower has been locked for years", "Who rang it?", "#0d0f14", "#2e3446", "#cfd8ff", "manor"]
   ],
   fantasy: [
     ["The Ember Crown", "fantasy", "A blacksmith’s apprentice forges a crown that remembers every king", "Whoever wears it, burns.", "#160a24", "#5a2a6a", "#ffb347", "crown"],
@@ -80,7 +88,8 @@ window.FILMS = {
     ["The Clockwork Prince", "fantasy", "A toymaker's creation wakes up wanting to be king", "", "#160a24", "#5a2a6a", "#ffb347", "crown"],
     ["Wolfsong", "fantasy", "A shepherd boy discovers he can understand the wolves", "", "#160a24", "#5a2a6a", "#ffb347", "crown"],
     ["The Glass Mountain", "fantasy", "Three sisters climb a glass mountain to rescue their brother", "", "#160a24", "#5a2a6a", "#ffb347", "crown"],
-    ["The Dragon Upstairs", "fantasy", "A dragon takes a room above a village bakery", "", "#160a24", "#5a2a6a", "#ffb347", "crown"]
+    ["The Dragon Upstairs", "fantasy", "A dragon takes a room above a village bakery", "", "#160a24", "#5a2a6a", "#ffb347", "crown"],
+    ["The Moon Orchard", "fantasy", "A gardener tends an orchard whose fruit grants one wish each full moon", "Be careful what you pick.", "#0c0a24", "#2a2a6a", "#e8e2ff", "forest"]
   ]
 };
 

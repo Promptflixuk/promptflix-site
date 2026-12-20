@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PromptFlix</title>
-<meta name="claude:search" content="Home page for PromptFlix, a service that makes a short film from what a viewer types. It looks like a streaming app: a photographic banner with a box to describe your own film, genre buttons that swap a grid of seven example film posters, questions and answers, and a waitlist sign-up.">
+<meta name="claude:search" content="Home page for PromptFlix, a service that makes a short film from what a viewer types. It looks like a streaming app: a photographic banner with a box to describe your own film, genre buttons that swap a three-by-three grid of eight example film posters and a make-your-own tile, questions and answers, and a waitlist sign-up.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f0f10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,15 +52,16 @@ h1{font-size:clamp(44px,7vw,72px)}
 .askbox select{min-height:46px;background:#2a2a2d;color:var(--ink);border:0;border-radius:4px;font:16px Inter,sans-serif;padding:0 10px}
 .askbox button{min-height:46px;padding:0 18px;border:0;border-radius:4px;background:var(--pink);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 
-.pick{padding-top:28px}
-@media(max-width:900px){.pick{padding-top:80px;padding-bottom:20px;display:flex;flex-direction:column;justify-content:center}}
+.pick{min-height:100vh;min-height:100svh;padding-top:80px;padding-bottom:24px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.pick>*{width:100%;max-width:var(--pw)}
+.pick{--pw:min(100%,calc((100svh - 300px) / 4.5 * 3 + 16px),620px)}
 .pick h2{font-family:Inter,sans-serif;font-stretch:100%;font-weight:600;font-size:clamp(19px,1.7vw,22px);margin-bottom:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:0 16px;border-radius:4px;border:1px solid #ffffff40;background:#1c1c1f;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip{flex:1 1 calc(20% - 8px);min-height:40px;padding:0 6px;border-radius:4px;border:1px solid #ffffff40;background:#1c1c1f;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .chip:hover{border-color:#fff}
 .chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .poster{border:0;padding:0;background:var(--panel);border-radius:4px;overflow:hidden;cursor:pointer;transition:transform .2s;aspect-ratio:2/3}
 .poster:hover,.poster:focus-visible{transform:scale(1.05);z-index:1}
 .poster svg{display:block;width:100%;height:100%}
@@ -124,8 +125,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 #acctMsg{min-height:1.5em;margin-top:12px;color:#ddd}
 @media(max-width:600px){.plans{grid-template-columns:1fr}}
 
-@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){header{gap:8px}header nav{display:none}.logo{font-size:26px}.signup,.join{min-height:34px;padding:0 12px;font-size:13px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cta button{flex:1 1 100%}footer{text-align:center}footer ul{justify-content:center}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{flex-wrap:wrap;padding:8px}.askbox input{flex-basis:100%}.askbox select,.askbox button{flex:1}.grid{gap:6px}.own{font-size:13px}.own span:first-child{font-size:26px}}
+@media(max-width:700px){header{gap:8px}header nav{display:none}.logo{font-size:26px}.signup,.join{min-height:34px;padding:0 12px;font-size:13px}.cta button{flex:1 1 100%}footer{text-align:center}footer ul{justify-content:center}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{flex-wrap:wrap;padding:8px}.askbox input{flex-basis:100%}.askbox select,.askbox button{flex:1}.grid{gap:6px}.chip{font-size:12.5px;min-height:34px;padding:0 3px}.chips{gap:6px;margin-bottom:10px}.pick{padding-top:64px;padding-bottom:12px;--pw:min(100%,calc((100svh - 200px) / 4.5 * 3 + 12px))}.pick h2{margin-bottom:8px}.gnote{display:none}.own{font-size:13px}.own span:first-child{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.poster:hover{transform:none}}
 </style>
 </head>
