@@ -32,14 +32,17 @@ header.solid{background:var(--bg)}
 .logo{font-family:Archivo,sans-serif;font-size:32px;font-weight:900;font-stretch:62%;color:#fff;text-decoration:none}.logo b{color:var(--pink);font-weight:900}
 header nav{display:flex;gap:20px}
 header nav a{text-decoration:none;font-size:14px;color:#e5e5e5}
-.join{margin-left:auto;font:600 14px Inter,sans-serif;background:var(--pink);color:#fff;border-radius:4px;padding:0 16px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
+.signup,.join{white-space:nowrap;flex:none}
+.signup{margin-left:auto;font:600 14px Inter,sans-serif;background:none;color:#fff;border:1px solid #ffffff80;border-radius:4px;padding:0 16px;min-height:36px;cursor:pointer}
+.signup:hover{border-color:#fff}
+.join{font:600 14px Inter,sans-serif;background:var(--pink);color:#fff;border-radius:4px;padding:0 16px;min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
 
 @media(min-width:901px){.bill{min-height:min(86vh,700px)}}
 .bill{position:relative;display:flex;align-items:flex-end;padding-top:96px;padding-bottom:40px}
 .bill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
 .bill::before{content:"";position:absolute;inset:0;background:linear-gradient(77deg,#000000e0 0%,#00000080 45%,#00000000 72%),linear-gradient(0deg,var(--bg) 0%,#0f0f1000 35%)}
 .billtext{position:relative;max-width:640px}
-.eyebrow{color:var(--pink);font-weight:600;font-size:15px;margin:0 0 10px}
+.eyebrow{color:var(--pink);font-weight:600;font-size:15px;margin:0 0 10px;text-shadow:0 1px 6px #000c}
 h1{font-size:clamp(44px,7vw,72px)}
 .lead{font-size:clamp(17px,1.6vw,19px);margin:14px 0 22px;max-width:56ch;color:#e8e8e8;text-shadow:0 1px 8px #0009}
 .askbox{display:flex;align-items:center;gap:8px;background:#000000b8;border:1px solid #ffffff4d;border-radius:4px;padding:4px 4px 4px 14px}
@@ -69,9 +72,9 @@ h1{font-size:clamp(44px,7vw,72px)}
 .faq{margin-top:64px;padding-top:56px;padding-bottom:56px;border-top:8px solid #232326}
 .faq h2,.cta h2{font-size:clamp(32px,4.5vw,48px);text-align:center;margin-bottom:24px}
 .faq details{max-width:860px;margin:0 auto 8px;background:#2d2d2d}
-.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-size:clamp(18px,2vw,22px);display:flex;justify-content:space-between;gap:16px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-size:clamp(18px,2vw,22px);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:32px;line-height:.7;font-weight:300}
+.faq summary::after{content:"+";font-size:32px;line-height:1;font-weight:300;flex:none;width:1em;text-align:center}
 .faq details[open] summary::after{content:"×"}
 .faq details p{margin:0;padding:18px 24px 22px;font-size:17px;border-top:1px solid var(--bg)}
 .cta{text-align:center;padding-bottom:64px}
@@ -106,16 +109,31 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .beats .n{font-size:22px;color:var(--dim);text-align:center}
 .beats b{display:block;margin-bottom:3px}.beats .d{color:#d2d2d2;font-size:15px}.beats .t{color:var(--dim);font-size:14px;white-space:nowrap}
 .note{font-size:14px;color:var(--dim);margin:18px 0 0}
+.acct{padding:56px clamp(16px,4vw,48px) 32px}
+.acct h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
+.acct>p{color:#ddd;margin:0 0 20px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;border:0;padding:0}
+.plans legend{font-weight:600;margin-bottom:10px;padding:0}
+.plan{display:block;border:1px solid #ffffff40;border-radius:6px;padding:16px;cursor:pointer;background:#1f1f22}
+.plan:has(input:checked){border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.plan input{accent-color:var(--pink);margin:0 8px 0 0}
+.plan b{font-size:18px}.plan span{display:block;color:var(--dim);font-size:14px;margin-top:6px}
+.acct label.f{display:block;font-size:14px;color:#ddd;margin-bottom:6px}
+.acct input[type=text],.acct input[type=email]{width:100%;min-height:50px;background:#111;border:1px solid #808080;border-radius:4px;color:var(--ink);font:16px Inter,sans-serif;padding:0 14px;margin-bottom:14px}
+.acct .go{width:100%;min-height:52px;border:0;border-radius:4px;background:var(--pink);color:#fff;font:600 18px Inter,sans-serif;cursor:pointer}
+#acctMsg{min-height:1.5em;margin-top:12px;color:#ddd}
+@media(max-width:600px){.plans{grid-template-columns:1fr}}
 
 @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){header nav{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{flex-wrap:wrap;padding:8px}.askbox input{flex-basis:100%}.askbox select,.askbox button{flex:1}.grid{gap:6px}.own{font-size:13px}.own span:first-child{font-size:26px}}
+@media(max-width:700px){header{gap:8px}header nav{display:none}.logo{font-size:26px}.signup,.join{min-height:34px;padding:0 12px;font-size:13px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cta button{flex:1 1 100%}footer{text-align:center}footer ul{justify-content:center}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{flex-wrap:wrap;padding:8px}.askbox input{flex-basis:100%}.askbox select,.askbox button{flex:1}.grid{gap:6px}.own{font-size:13px}.own span:first-child{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.poster:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="pad" id="hdr">
- <a class="logo" href="#top" aria-label="PromptFlix home">PROMPT<b>FLIX</b></a>
+ <a class="logo" href="#top" aria-label="PromptFlix home"><b>PROMPT</b>FLIX</a>
  <nav><a href="#top">Home</a><a href="#pick">Genres</a><a href="#faq">How it works</a></nav>
+ <button type="button" class="signup" id="openSignup">Sign up</button>
  <a class="join" href="#join">Join waitlist</a>
 </header>
 
@@ -180,6 +198,28 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  </div>
 </div>
 
+<div id="acctSheet" class="sheet" hidden>
+ <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
+  <button type="button" class="x" id="closeAcct" aria-label="Close">×</button>
+  <form class="acct" id="acctForm">
+   <h2 id="acctTitle">Create your account</h2>
+   <p>Pick how you'd like to pay, then add your details.</p>
+   <fieldset class="plans">
+    <legend>Choose a plan</legend>
+    <label class="plan"><input type="radio" name="plan" value="monthly" checked><b>Monthly</b><span>A set number of films each month. Cancel any time.</span></label>
+    <label class="plan"><input type="radio" name="plan" value="payg"><b>Pay as you go</b><span>Buy films one at a time, when you want them.</span></label>
+   </fieldset>
+   <label class="f" for="acctName">Your name</label>
+   <input type="text" id="acctName" autocomplete="name" required>
+   <label class="f" for="acctEmail">Email address</label>
+   <input type="email" id="acctEmail" autocomplete="email" required>
+   <button type="submit" class="go">Continue to payment ›</button>
+   <div id="acctMsg" aria-live="polite"></div>
+   <p class="note">Card payments will be handled by Stripe, a secure payment company, so PromptFlix never sees your card number. Prices will be shown before you pay.</p>
+  </form>
+ </div>
+</div>
+
 <script src="posters.js"></script>
 <script>
 {
@@ -210,6 +250,7 @@ const faq=[
  ['How long are the films?','We’re starting with ten-minute shorts. Longer films will follow as the technology improves.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
+ ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. You can also download it and share it, on YouTube or anywhere else, to show people what you’ve made. Downloaded films carry a small PromptFlix logo in the corner.'],
  ['How much will it cost?','We’ll share pricing before launch. People on the waitlist hear first.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
@@ -255,6 +296,14 @@ $('joinForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.t
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'waitlist',email:$('email').value,'bot-field':f.querySelector('[name=bot-field]').value}).toString()});
   if(!r.ok)throw 0;msg.textContent='Thanks, you’re on the list. We’ll email you when you can make your first film.';f.reset();}
  catch{msg.textContent='Sorry, that didn’t go through. Please try again in a moment.';}});
+let acctFocus=null;
+const openAcct=()=>{acctFocus=document.activeElement;$('acctSheet').hidden=false;document.body.style.overflow='hidden';$('acctName').focus();};
+const closeAcct=()=>{$('acctSheet').hidden=true;document.body.style.overflow='';acctFocus?.focus();};
+$('openSignup').addEventListener('click',openAcct);
+$('closeAcct').addEventListener('click',closeAcct);
+$('acctSheet').addEventListener('click',e=>{if(e.target===$('acctSheet'))closeAcct();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('acctSheet').hidden)closeAcct();});
+$('acctForm').addEventListener('submit',e=>{e.preventDefault();$('acctMsg').textContent='Thanks! Accounts and payments aren’t open yet, so nothing was saved or charged.';});
 show('horror');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
