@@ -214,6 +214,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
    <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="3" aria-pressed="true"><b>3 minutes</b>£11.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 minutes</b>£39.99</button></div>
    <div id="planArea" hidden>
     <p class="logl" id="sheetLog" hidden></p>
+    <p class="note" id="contentNote" hidden style="margin-top:8px"></p>
     <div class="prog"><i id="progBar"></i></div>
     <p class="status" id="progText"></p>
     <ol class="beats" id="sheetBeats"></ol>
@@ -331,7 +332,7 @@ const openFilm=(f,make)=>{
  $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
  $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
  const pr=f[2].trim();$('sheetPremise').textContent=pr.length>280?pr.slice(0,280).replace(/\s+\S*$/,'')+'…':pr.replace(/\.$/,'')+'.';
- $('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('sheetLog').hidden=true;$('payMsg').textContent='';
+ $('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
  $('sheet').hidden=false;document.body.style.overflow='hidden';$('closeSheet').focus();
  if(make)makeFilm();
 };
@@ -362,6 +363,7 @@ const makePreview=async f=>{
   $('sheetTitle').textContent=pv.title||f[0];
   if(pv.poster)$('sheetImg').src=API+pv.poster;
   $('sheetLog').textContent=pv.logline||'';$('sheetLog').hidden=!pv.logline;
+  $('contentNote').textContent=pv.content_note?'ⓘ '+pv.content_note:'';$('contentNote').hidden=!pv.content_note;
   const n=pv.plan.length||1;
   showBeats(pv.plan.map((s,i)=>({at:i/n,name:s.beat,goal:s.action})),pv.minutes).forEach(li=>li.classList.add('on'));
   $('progText').textContent='Your free preview is ready';
