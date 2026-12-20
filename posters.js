@@ -227,7 +227,7 @@ const titleSvg = (t, g, a) => {
   const words = t.split(' ');
   const lines = t.length > 13 && words.length > 1 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : [t];
   const caps = !['romance', 'drama', 'mystery'].includes(g);
-  const size = Math.min(34, 260 / Math.max(...lines.map(l => l.length)) * (caps ? 1 : 1.15));
+  const size = Math.min(34, 260 / Math.max(...lines.map(l => l.length)) * (caps ? (g === 'comedy' ? .88 : 1) : 1.15));
   return lines.map((l, i) => `<text x="100" y="${280 - (lines.length - 1 - i) * size * .95}" text-anchor="middle" font-family="${font}" font-size="${size}" font-weight="${g==='romance'||g==='mystery'?700:400}" ${g==='romance'?'font-style="italic"':''} fill="#fff">${caps ? l.toUpperCase() : l}</text>`).join('');
 };
 

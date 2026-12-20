@@ -60,7 +60,7 @@ h1{font-size:clamp(44px,7vw,72px)}
 
 .pick{min-height:100vh;min-height:100svh;padding-top:80px;padding-bottom:24px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .pick>*{width:100%;max-width:var(--pw)}
-.pick{--pw:min(100%,calc((100svh - 330px) / 4.5 * 3 + 16px),620px)}
+.pick{--pw:min(100%,calc((100svh - 350px) / 4.5 * 3 + 16px),620px)}
 .pick h2{font-family:Inter,sans-serif;font-stretch:100%;font-weight:600;font-size:clamp(19px,1.7vw,22px);margin-bottom:12px}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .chips::-webkit-scrollbar{display:none}
@@ -74,7 +74,9 @@ h1{font-size:clamp(44px,7vw,72px)}
 .own{border:1px dashed #ffffff66;background:#141416;border-radius:4px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px;text-align:center;font:600 15px Inter,sans-serif;aspect-ratio:2/3}
 .own:hover{border-color:var(--pink);color:var(--pink)}
 .own span:first-child{font-size:34px;font-weight:300;line-height:1;color:var(--pink)}
-.gnote{color:var(--dim);font-size:14px;margin:10px 0 0}
+.gnote{color:var(--dim);font-size:14px;margin:10px 0 0;text-align:center}
+.ownlink{border:0;background:none;padding:0;color:var(--pink);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
+.shead video{width:100%;height:100%;object-fit:contain;background:#000;position:relative;z-index:2}
 
 .faq{margin-top:64px;padding-top:56px;padding-bottom:56px;border-top:8px solid #232326}
 .faq h2,.cta h2{font-size:clamp(32px,4.5vw,48px);text-align:center;margin-bottom:24px}
@@ -146,7 +148,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 #acctMsg{min-height:1.5em;margin-top:12px;color:#ddd}
 @media(max-width:600px){.plans{grid-template-columns:1fr}}
 
-@media(max-width:700px){header{gap:8px}header nav{display:none}.logo{font-size:26px}.signup,.join{min-height:34px;padding:0 12px;font-size:13px}.cta button{flex:1 1 100%}footer{text-align:center}footer ul{justify-content:center}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{padding:6px}.grid{gap:6px}.chip{font-size:13px;min-height:30px;padding:0 3px}.chips{gap:5px;margin-bottom:10px}.pick{padding-top:64px;padding-bottom:12px;--pw:min(100%,calc((100svh - 228px) / 4.5 * 3 + 12px))}.pick h2{margin-bottom:8px}.gnote{display:none}.own{font-size:13px}.own span:first-child{font-size:26px}}
+@media(max-width:700px){header{gap:8px}header nav{display:none}.logo{font-size:26px}.signup,.join{min-height:34px;padding:0 12px;font-size:13px}.cta button{flex:1 1 100%}footer{text-align:center}footer ul{justify-content:center}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{padding:6px}.grid{gap:6px}.chip{font-size:13px;min-height:30px;padding:0 3px}.chips{gap:5px;margin-bottom:10px}.pick{padding-top:64px;padding-bottom:12px;--pw:min(100%,calc((100svh - 262px) / 4.5 * 3 + 12px))}.pick h2{margin-bottom:8px}.gnote{font-size:13px;margin-top:8px}.own{font-size:13px}.own span:first-child{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.poster:hover{transform:none}}
 </style>
 </head>
@@ -179,7 +181,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  <h2>Pick a genre</h2>
  <div class="chips" id="chips" role="group" aria-label="Genre"></div>
  <div class="grid" id="grid" aria-live="polite"></div>
- <p class="gnote">Tap a poster to make that film, or make your own.</p>
+ <p class="gnote">Pick a trope and watch a 3-minute film. <button type="button" class="ownlink" id="ownLink">Or make your own</button></p>
 </section>
 
 <div class="page last">
@@ -207,10 +209,12 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <button type="button" class="x" id="closeSheet" aria-label="Close">×</button>
   <div class="shead"><img id="sheetImg" alt=""><div class="in"><h2 id="sheetTitle"></h2>
+   <button class="btn" type="button" id="sheetWatch" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>Watch a film</button>
    <button class="btn" type="button" id="sheetMake"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg>Make it</button></div></div>
   <div class="sbody">
    <div class="meta" id="sheetMeta"></div>
    <p class="syn" id="sheetPremise"></p>
+   <p class="note" id="tropeMsg" hidden style="margin:0 0 14px"></p>
    <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="3" aria-pressed="true"><b>3 minutes</b>£11.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 minutes</b>£39.99</button></div>
    <div id="planArea" hidden>
     <p class="logl" id="sheetLog" hidden></p>
@@ -253,6 +257,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 </div>
 
 <script src="posters.js"></script>
+<script src="tropes.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -290,18 +295,23 @@ $('scriptFile').addEventListener('change',async e=>{const f=e.target.files[0];if
   m.textContent=`Loaded “${f.name}”${pages?` (${pages} page${pages>1?'s':''})`:''}.`+(cut?' It’s long, so we’ve kept the first part, and your film will follow the main story.':' Pick Make my film when you’re ready.');}
  catch{m.textContent='Sorry, we couldn’t read that file. Try a PDF, Word (.docx) or text file.';}
  e.target.value='';});
+// Tropes: each poster is a trope; picking one plays a random ready-made film in it.
+const tropes=g=>{const c=FILMS[g][0];return TROPES[g].map(([n,d])=>[n,g,d,'',c[4],c[5],c[6],c[7],'tropes/'+g+'-'+posterSlug(n)]);};
+const tropeKey=f=>f[1]+'/'+posterSlug(f[0]);
+const pickFilm=f=>{const l=TROPE_FILMS[tropeKey(f)]||[];if(!l.length)return null;
+ let seen=[];try{seen=JSON.parse(localStorage.getItem('pf_seen')||'[]')}catch{}
+ const fresh=l.filter(x=>!seen.includes(x)),pool=fresh.length?fresh:l,pick=pool[Math.floor(Math.random()*pool.length)];
+ localStorage.setItem('pf_seen',JSON.stringify([pick,...seen.filter(x=>x!==pick)].slice(0,300)));return pick;};
 const show=g=>{
  genre=g;
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g===g));
- $('grid').innerHTML=FILMS[g].map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}">${posterSvg(f,g+i)}</button>`).join('')+
-  `<button type="button" class="own" id="ownTile"><span>+</span><span>Your own ${names[g].toLowerCase()} idea</span></button>`;
+ $('grid').innerHTML=tropes(g).map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}, ${names[g]}">${posterSvg(f,g+i)}</button>`).join('');
+ $('ownLink').textContent=`Or make your own ${names[g].toLowerCase()} film`;
  if($('genre').value!=='auto')$('genre').value=g;
 };
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.g);});
-$('grid').addEventListener('click',e=>{
- if(e.target.closest('#ownTile')){$('genre').value=genre;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);return;}
- const b=e.target.closest('.poster');if(b)openFilm(FILMS[genre][b.dataset.i]);
-});
+$('ownLink').addEventListener('click',()=>{$('genre').value=genre;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.poster');if(b)openTrope(tropes(genre)[b.dataset.i]);});
 $('genre').addEventListener('change',()=>{if($('genre').value!=='auto')show($('genre').value);});
 
 const faq=[
@@ -333,8 +343,21 @@ const openFilm=(f,make)=>{
  $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
  const pr=f[2].trim();$('sheetPremise').textContent=pr.length>280?pr.slice(0,280).replace(/\s+\S*$/,'')+'…':pr.replace(/\.$/,'')+'.';
  $('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
+ $('sheetWatch').hidden=true;$('tropeMsg').hidden=true;$('sheetMake').lastChild.textContent='Make it';$('sheetVid')?.remove();$('sheetImg').hidden=false;
  $('sheet').hidden=false;document.body.style.overflow='hidden';$('closeSheet').focus();
  if(make)makeFilm();
+};
+const openTrope=f=>{
+ openFilm(f);
+ $('sheetMeta').innerHTML=`<span class="new">${names[f[1]]} trope</span><span class="mins">3 min</span><span class="box">${rating[f[1]]}</span>`;
+ $('sheetWatch').hidden=false;$('sheetWatch').lastChild.textContent='Watch a film';setLen(3);$('sheetMake').hidden=true;$('lenPick').hidden=true;$('sheetWatch').focus();
+};
+const watchTrope=()=>{
+ const f=current,src=pickFilm(f);
+ if(!src){$('tropeMsg').textContent=`The first ${f[0].toLowerCase()} films are being made now, so check back soon. Or make one just for you: it'll be a ${f[0].toLowerCase()} film that nobody else has.`;
+  $('tropeMsg').hidden=false;$('sheetWatch').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('sheetMake').lastChild.textContent='Make my own';$('sheetMake').focus();return;}
+ $('sheetVid')?.remove();const v=document.createElement('video');v.id='sheetVid';v.src=src;v.controls=true;v.autoplay=true;v.playsInline=true;
+ $('sheetImg').hidden=true;$('sheetImg').after(v);$('sheetWatch').lastChild.textContent='Watch another';
 };
 const showBeats=(rows,total)=>{
  $('sheetBeats').innerHTML=rows.map((b,i)=>`<li><span class="n">${i+1}</span><span><b></b><span class="d"></span></span><span class="t">${mins(b.at*total)}–${mins((rows[i+1]?.at??1)*total)}</span></li>`).join('');
@@ -403,7 +426,8 @@ $('filmsSheet').addEventListener('click',e=>{if(e.target===$('filmsSheet'))close
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('filmsSheet').hidden)closeFilms();});
 if(API){if(saved().length)showMy();
  const q=new URLSearchParams(location.search);if(q.get('order')){history.replaceState(null,'',location.pathname);openFilms();}}
-const close=()=>{timers.forEach(clearTimeout);$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus();};
+$('sheetWatch').addEventListener('click',watchTrope);
+const close=()=>{timers.forEach(clearTimeout);$('sheetVid')?.remove();$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus();};
 $('closeSheet').addEventListener('click',close);
 $('sheetMake').addEventListener('click',makeFilm);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close();});
