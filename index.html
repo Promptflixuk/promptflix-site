@@ -270,9 +270,10 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .plogo{top:calc(50% + 7px)}
 .extras{max-width:75%}
 @media(max-width:900px){.extras{max-width:none}}
-.askrow.four{flex-wrap:wrap}.askrow.four>*{flex:1 1 calc(50% - 5px)}
-@media(min-width:901px){.askrow.four{flex-wrap:nowrap}.askrow.four>*{flex:1 1 0;font-size:15px;padding-left:8px;padding-right:8px}}
-.askbox:has(.four),.billtext:has(.four) .extras{max-width:none}
+.askrow.four #genre{display:none}
+@media(max-width:600px){.askrow.four{flex-wrap:wrap}.askrow.four button{flex-basis:100%}}
+
+
 .askrow button{white-space:nowrap}
 /* Phones: Anime and Languages as two wide picture tiles above the posters. */
 .siderow{display:none}
@@ -306,7 +307,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
   <form class="askbox" id="ask">
    <textarea id="prompt" rows="3" maxlength="40000" aria-label="Describe the film you want" placeholder="A haunted lighthouse on a stormy night…"></textarea>
    <input id="lang" class="langbox" maxlength="40" autocomplete="off" aria-label="Which language?" placeholder="Which language? Any you like: Spanish, Urdu, Welsh…" hidden>
-   <div class="askrow" id="askRow"><select id="genre" aria-label="Genre"></select><select id="langSel" aria-label="Language" hidden><option>Spanish</option><option>French</option><option>Italian</option><option>Urdu</option><option>Punjabi</option><option>Hindi</option><option>Arabic</option><option>Polish</option><option>Japanese</option><option>Portuguese</option><option>German</option><option>Turkish</option><option>Bengali</option><option>Mandarin</option><option>Welsh</option><option value="other">Another language…</option></select><select id="subSel" aria-label="Kind of story" hidden><option value="">Any kind of story</option><option>Drama</option><option>Thriller</option><option>Romance</option><option>Comedy</option><option>Horror</option><option>Mystery</option><option>Action</option><option>Sci-fi</option><option>Fantasy</option><option>Family</option></select><button type="submit">Make my film</button></div>
+   <div class="askrow" id="askRow"><select id="genre" aria-label="Genre"></select><select id="langSel" aria-label="Language" hidden><option value="__back">← Other genres</option><option selected>Spanish</option><option>French</option><option>Italian</option><option>Urdu</option><option>Punjabi</option><option>Hindi</option><option>Arabic</option><option>Polish</option><option>Japanese</option><option>Portuguese</option><option>German</option><option>Turkish</option><option>Bengali</option><option>Mandarin</option><option>Welsh</option><option value="other">Another language…</option></select><select id="subSel" aria-label="Kind of story" hidden><option value="">Any story</option><option>Drama</option><option>Thriller</option><option>Romance</option><option>Comedy</option><option>Horror</option><option>Mystery</option><option>Action</option><option>Sci-fi</option><option>Fantasy</option><option>Family</option></select><button type="submit">Make my film</button></div>
   </form>
   <div class="extras"><p class="upl"><label for="scriptFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="t"><b>Got a script?</b> Upload it</span><span class="s">PDF, Word or text</span></label><input type="file" id="scriptFile" accept=".pdf,.docx,.txt,.fountain,.fdx,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></p>
   <p class="upl"><label for="faceFile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="t"><b>Star in it yourself</b> Add your photo</span><span class="s">A clear photo of your face</span></label><input type="file" id="faceFile" accept="image/jpeg,image/png,image/webp" hidden></p></div>
@@ -484,7 +485,7 @@ const show=g=>{
 const langBox=()=>{const fl=$('genre').value==='foreign',other=fl&&$('langSel').value==='other';$('langSel').hidden=!fl;$('subSel').hidden=!fl;$('askRow').classList.toggle('four',fl);$('lang').hidden=!other;$('lang').required=other;};
 const getLang=()=>$('langSel').value==='other'?$('lang').value.trim():$('langSel').value;
 const storyKind=()=>$('genre').value==='foreign'&&$('subSel').value?{details:{'Kind of story':$('subSel').value}}:{};
-$('langSel').addEventListener('change',()=>{langBox();if($('langSel').value==='other')$('lang').focus();});
+$('langSel').addEventListener('change',()=>{if($('langSel').value==='__back'){$('langSel').value='Spanish';$('genre').value='auto';langBox();return;}langBox();if($('langSel').value==='other')$('lang').focus();});
 // Languages: each poster is a language; picking one sets the film's language and takes you to the idea box.
 const pickLanguage=l=>{$('genre').value='foreign';const known=[...$('langSel').options].some(o=>o.value===l);$('langSel').value=known?l:'other';if(!known)$('lang').value=l;langBox();$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);};
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.g);});
