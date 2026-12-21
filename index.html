@@ -682,7 +682,7 @@ $('faceDel').onclick=()=>{face=null;$('faceBox').hidden=true;$('faceOk').checked
 const faceBody=()=>face&&$('faceOk').checked?{face,face_name:$('faceName').value.trim()||'Me',face_consent:true}:{};
 $('ask').addEventListener('submit',e=>{e.preventDefault();if(face&&!$('faceOk').checked){$('uplMsg').textContent="Please tick to confirm the photo is of you and you're 18 or over.";$('faceOk').focus();return;}const p=$('prompt').value.trim()||$('prompt').dataset.example;const g=$('genre').value==='auto'?guessGenre(p):$('genre').value;
  const lg=g==='foreign'?getLang():'';if(g==='foreign'&&!lg){$('lang').focus();return;}
- openFilm(['Your film',g,p,'','','','','',g==='horror'||g==='foreign'?'hero':g==='anime'?'tropes/anime-mecha':posterSlug(FILMS[g][0][0]),lg],!API);});
+ openFilm(['Your film',g,p,'','','','','',g==='horror'||g==='foreign'?'hero':g==='anime'?'tropes/anime-mecha':posterSlug(FILMS[g][0][0]),lg],false);});
 const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
 $('joinForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('joinMsg');
  if(location.hostname.endsWith('claude.ai')||location.protocol==='file:'){msg.textContent='This is a preview, so nothing was sent. The waitlist works on promptflix.co.uk.';return;}
