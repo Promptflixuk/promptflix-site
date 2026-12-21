@@ -212,12 +212,41 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 @media(max-width:420px){.plogo{display:none}.billtext .pmark{display:block}}
 .pmark{display:none;height:40px;margin:0 auto 10px}
 @media(min-width:901px){
- .first .bill>img{width:172%}
- .first .pick{--pw:min(calc((100svh - 340px) / 4.5 * 3 + 16px),480px);padding:14px 16px 10px}
+ .first .bill>img{width:185%}
+ .first{padding-top:74px;padding-bottom:16px}
+ .first .pick{--pw:min(calc((100svh - 296px) * 8 / 9 + 21px),640px);padding:12px 14px 8px}
+ .first .pick h2{font-size:19px;margin-bottom:6px}
+ .first .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .first .grid .side{display:flex}
+ .first .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .first .chip[data-g=anime],.first .chip[data-g=foreign]{display:none}
  .first .pick h2{margin-bottom:8px}
  .first .chips{gap:5px;margin-bottom:10px}
  .first .chip{min-height:30px;font-size:13px;padding:0 2px}
  .first .gnote{margin-top:6px}
+}
+/* Anime and Languages as picture tiles beside the posters (computers). */
+.side{display:none;position:relative;aspect-ratio:2/3;border:1px solid #ffffff30;border-radius:4px;overflow:hidden;padding:0;background:#1c1c1f;color:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 13px Inter,sans-serif;text-align:center}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .2s}
+.side b{position:relative;margin-top:auto;width:100%;padding:28px 4px 10px;background:linear-gradient(#0000,#000d);font:400 clamp(15px,1.4vw,20px) Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.side:hover img,.side.on img{opacity:1}.side.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+.side.own2{border-style:dashed;border-color:#ffffff60}.side.own2 span{font-size:28px;color:var(--pink);line-height:1}
+/* The P: bigger, with light slowly passing over it and a gentle sway. */
+.plogo{height:52px;aspect-ratio:213/291;-webkit-mask:url(icons/p-logo.png) center/contain no-repeat;mask:url(icons/p-logo.png) center/contain no-repeat;animation:psway 7s ease-in-out infinite}
+.plogo::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,#0000 35%,#ffffffb0 48%,#ffe3ee 50%,#ffffffb0 52%,#0000 65%);background-size:250% 100%;mix-blend-mode:screen;animation:pshine 4.5s ease-in-out infinite}
+@keyframes pshine{0%{background-position:130% 0}55%,100%{background-position:-60% 0}}
+@keyframes psway{0%,100%{transform:translate(-50%,-50%) rotate(-2deg) scale(1)}50%{transform:translate(-50%,-50%) rotate(2deg) scale(1.04)}}
+.pmark{height:52px}
+@media(max-width:700px){.plogo{height:44px}}
+@media(prefers-reduced-motion:reduce){.plogo,.plogo::after{animation:none}}
+/* Questions: compact on computers so the whole list fits on one screen. */
+@media(min-width:901px){
+ .faq{padding-top:84px;padding-bottom:24px}
+ .faq h2{font-size:34px;margin-bottom:14px}
+ .faq details{margin-bottom:5px;border-radius:4px}
+ .faq summary{padding:11px 20px;font-size:17px}
+ .faq summary::after{font-size:24px}
+ .faq details p{padding:12px 20px 14px;font-size:15px}
 }
 </style>
 </head>
@@ -406,7 +435,11 @@ const pickFilm=f=>{const l=TROPE_FILMS[tropeKey(f)]||[];if(!l.length)return null
 const show=g=>{
  genre=g;
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g===g));
- $('grid').innerHTML=tropes(g).map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}, ${names[g]}">${posterSvg(f,g+i)}</button>`).join('');
+ const cells=tropes(g).map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}, ${names[g]}">${posterSvg(f,g+i)}</button>`);
+ const side=(k,img)=>`<button type="button" class="side${g===k?' on':''}" data-g="${k}" aria-pressed="${g===k}"><img src="photos/tropes/${img}.jpg" alt=""><b>${names[k]}</b></button>`;
+ cells.splice(3,0,side('anime','anime-mecha'));cells.splice(7,0,side('foreign','foreign-spanish'));
+ cells.push(`<button type="button" class="side own2"><span>+</span>${g==='foreign'?'Any other language':'Make your own'}</button>`);
+ $('grid').innerHTML=cells.join('');
  $('gnoteText').textContent=g==='foreign'?'Pick a language, then describe your film.':'Pick a trope and watch a 3-minute film.';
  $('ownLink').textContent=g==='foreign'?'Or type any other language':`Or make your own ${names[g].toLowerCase()} film`;
  if($('genre').value!=='auto'||g==='foreign')$('genre').value=g;
@@ -417,7 +450,7 @@ const langBox=()=>{const fl=$('genre').value==='foreign';$('lang').hidden=!fl;$(
 const pickLanguage=l=>{$('genre').value='foreign';langBox();$('lang').value=l;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);};
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.g);});
 $('ownLink').addEventListener('click',()=>{$('genre').value=genre;langBox();if(genre==='foreign'){$('lang').value='';$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('lang').focus(),400);return;}$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;const f=tropes(genre)[b.dataset.i];if(genre==='foreign')pickLanguage(f[0]);else openTrope(f);});
+$('grid').addEventListener('click',e=>{const sd=e.target.closest('.side');if(sd){if(sd.dataset.g)show(sd.dataset.g);else $('ownLink').click();return;}const b=e.target.closest('.poster');if(!b)return;const f=tropes(genre)[b.dataset.i];if(genre==='foreign')pickLanguage(f[0]);else openTrope(f);});
 $('genre').addEventListener('change',()=>{const v=$('genre').value;langBox();
  if(v!=='auto')show(v);if(v==='foreign')$('lang').focus();});
 
