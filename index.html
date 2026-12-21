@@ -403,7 +403,7 @@ const faq=[
  ['Can I have my film in another language?','Yes. Pick Foreign language and type any language you like. The characters speak it, and English subtitles are added so anyone can follow. Widely spoken languages sound the most natural.'],
  ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are £2.99 a film (and will be included with 30-minute films when they arrive). Downloaded films carry a small PromptFlix logo in the corner.'],
  ['Can I be in my own film?','Yes. Tap “Add your photo”, choose a clear photo of your face and tell us your name in the film. You become the main character. It must be a photo of you, and you must be 18 or over. Please don’t upload anyone else’s photo. We use your photo only to make your film.'],
- ['How much will it cost?','A 1-minute film is £11.99, a 3-minute film is £29.99 and a 10-minute film is £94.99. 30-minute films (£150) are coming soon. Want to change a scene? Reshoots are £8.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
+ ['How much will it cost?','A 1-minute film is £11.99, a 3-minute film is £29.99 and a 10-minute film is £94.99. 30-minute films (£229.99) are coming soon. Want to change a scene? Reshoots are £8.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
 $('faqList').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
@@ -414,8 +414,8 @@ const fallback=[{at:0,name:'Opening',goal:'Meet the hero.'},{at:.25,name:'Proble
 const mins=x=>{const m=Math.floor(x),s=Math.round((x-m)*60);return m+':'+String(s).padStart(2,'0');};
 let timers=[],lastFocus=null,current=null;
 const API=(document.querySelector('meta[name=promptflix-api]')?.content||'').replace(/\/$/,'');
-const PRICE={1:'£11.99',3:'£29.99',10:'£94.99',30:'£150'};
-const PENCE={1:1199,3:2999,10:9499,30:15000};
+const PRICE={1:'£11.99',3:'£29.99',10:'£94.99',30:'£229.99'};
+const PENCE={1:1199,3:2999,10:9499,30:22999};
 const money=p=>'£'+(p/100).toFixed(2);
 const session=()=>localStorage.getItem('pf_session');
 const auth=()=>session()?{Authorization:'Bearer '+session()}:{};
