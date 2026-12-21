@@ -1,0 +1,9 @@
+# PromptFlix website on Railway: plain static files.
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	header /sw.js Cache-Control "no-cache"
+	header /index.html Cache-Control "no-cache"
+	header /photos/* Cache-Control "public, max-age=604800"
+	file_server
+}
