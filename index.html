@@ -51,6 +51,8 @@ h1{font-size:clamp(44px,7vw,72px)}
 .askbox textarea::placeholder{color:#8c8c8c}
 .upl{margin:10px 2px 0;font-size:15px;color:#ddd}.upl label{cursor:pointer;font-weight:600;color:#fff}.upl span{color:var(--dim);font-size:14px}
 #uplMsg{margin:4px 2px 0}
+.askbox .langbox{display:block;flex:none;min-height:0;width:100%;box-sizing:border-box;margin:0 0 6px;padding:11px 12px;font:16px Inter,sans-serif;color:#fff;background:#0009;border:1px solid #ffffff40;border-radius:4px}
+.askbox .langbox:focus{outline:2px solid var(--pink);outline-offset:0}
 .askrow{display:flex;gap:6px}.askrow select{flex:0 0 40%;min-width:0}.askrow button{flex:1}
 .askbox:focus-within{border-color:#fff}
 .askbox input{flex:1;min-height:46px;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;outline:none}
@@ -218,6 +220,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
   <p class="lead">Type your idea and press Make my film. That's it. One line works. Pages work better: the more you tell us, the better your film.</p>
   <form class="askbox" id="ask">
    <textarea id="prompt" rows="3" maxlength="40000" aria-label="Describe the film you want" placeholder="A haunted lighthouse on a stormy night…"></textarea>
+   <input id="lang" class="langbox" maxlength="40" autocomplete="off" aria-label="Which language?" placeholder="Which language? Any you like: Spanish, Urdu, Welsh…" hidden>
    <div class="askrow"><select id="genre" aria-label="Genre"></select><button type="submit">Make my film</button></div>
   </form>
   <p class="upl"><label for="scriptFile">Got a script? <u>Upload it</u></label> <span>PDF, Word or text</span><input type="file" id="scriptFile" accept=".pdf,.docx,.txt,.fountain,.fdx,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></p>
@@ -330,12 +333,13 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 {
 const $=id=>document.getElementById(id);
 const names={horror:'Horror',thriller:'Thriller',comedy:'Comedy',romance:'Romance',scifi:'Sci-fi',drama:'Drama',action:'Action',mystery:'Mystery',fantasy:'Fantasy'};
-const rating={horror:'15',thriller:'15',comedy:'12',romance:'12',scifi:'12',drama:'12',action:'15',mystery:'12',fantasy:'PG'};
+const ALLG={...names,foreign:'Foreign language'};
+const rating={foreign:'12',horror:'15',thriller:'15',comedy:'12',romance:'12',scifi:'12',drama:'12',action:'15',mystery:'12',fantasy:'PG'};
 const photo=f=>'photos/'+(f[8]||posterSlug(f[0]))+'.jpg';
 let genre='horror';
 
 $('chips').innerHTML=Object.entries(names).map(([k,v])=>`<button type="button" class="chip" data-g="${k}" aria-pressed="false">${v}</button>`).join('');
-$('genre').innerHTML='<option value="auto">Any genre</option>'+Object.entries(names).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('genre').innerHTML='<option value="auto">Any genre</option>'+Object.entries(ALLG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 const KEYS={horror:'haunt ghost demon monster zombie curse possess creepy scream blood witch vampire',thriller:'kidnap spy hostage chase heist stalker bomb conspiracy assassin hacker',comedy:'funny comedy hilarious prank awkward mishap silly wedding disaster',romance:'love romance date kiss wedding crush heart relationship',scifi:'space alien robot future planet spaceship time travel android galaxy',drama:'family grief loss illness divorce memory struggle choir',action:'fight explosion car chase mission soldier battle rescue gun',mystery:'murder detective clue missing disappear secret who did',fantasy:'dragon magic wizard kingdom fairy spell quest elf sword'};
 const guessGenre=t=>{t=t.toLowerCase();let best='horror',n=0;for(const[g,w]of Object.entries(KEYS)){const c=w.split(' ').filter(x=>t.includes(x)).length;if(c>n){n=c;best=g}}return best;};
 const grow=()=>{const a=$('prompt');a.style.height='auto';a.style.height=Math.min(a.scrollHeight,innerHeight*.4)+'px';};
@@ -380,13 +384,15 @@ const show=g=>{
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.g);});
 $('ownLink').addEventListener('click',()=>{$('genre').value=genre;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.poster');if(b)openTrope(tropes(genre)[b.dataset.i]);});
-$('genre').addEventListener('change',()=>{if($('genre').value!=='auto')show($('genre').value);});
+$('genre').addEventListener('change',()=>{const v=$('genre').value,fl=v==='foreign';$('lang').hidden=!fl;$('lang').required=fl;
+ if(fl)$('lang').focus();else if(v!=='auto')show(v);});
 
 const faq=[
  ['What is PromptFlix?','You describe a film you’d like to watch, and PromptFlix writes it, films it with AI and adds voices and music. You get a short film made just for you.'],
  ['How long are the films?','Pick a 1-minute, 3-minute or 10-minute film. 30-minute films are coming soon.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
+ ['Can I have my film in another language?','Yes. Pick Foreign language and type any language you like. The characters speak it, and English subtitles are added so anyone can follow. Widely spoken languages sound the most natural.'],
  ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are £2.99 a film (and will be included with 30-minute films when they arrive). Downloaded films carry a small PromptFlix logo in the corner.'],
  ['How much will it cost?','A 1-minute film is £11.99, a 3-minute film is £16.99 and a 10-minute film is £54.99. 30-minute films (£150) are coming soon. Want to change a scene? Reshoots are £4.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
@@ -420,7 +426,7 @@ const openFilm=(f,make)=>{
  timers.forEach(clearTimeout);timers=[];current=f;preview=null;
  if($('sheet').hidden)lastFocus=document.activeElement;
  $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
- $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
+ $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${ALLG[f[1]]}</span>${f[9]?`<span>${esc(f[9])}</span>`:''}`;
  const pr=f[2].trim();$('sheetPremise').textContent=pr.length>280?pr.slice(0,280).replace(/\s+\S*$/,'')+'…':pr.replace(/\.$/,'')+'.';
  pvRows=null;$('tropeMsg').after($('lenPick'));$('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('creditBtn').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
  $('sheetWatch').hidden=true;$('tropeMsg').hidden=true;$('sheetMake').lastChild.textContent='Make it';$('sheetVid')?.remove();$('sheetImg').hidden=false;
@@ -459,7 +465,7 @@ const makePreview=async f=>{
  $('progText').textContent='Writing your story… this takes about 20 seconds';
  $('progBar').style.transition='width 20s linear';requestAnimationFrame(()=>$('progBar').style.width='90%');
  try{
-  const r=await fetch(API+'/previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:f[2],genre:f[1],minutes})});
+  const r=await fetch(API+'/previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:f[2],genre:f[1],minutes,...(f[9]?{language:f[9]}:{})})});
   const pv=await r.json();if(!r.ok)throw new Error(pv.detail||'error');
   if(current!==f)return;
   preview=pv;$('progBar').style.transition='width .3s';$('progBar').style.width='100%';
@@ -554,7 +560,8 @@ $('sheetMake').addEventListener('click',makeFilm);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close();});
 $('ask').addEventListener('submit',e=>{e.preventDefault();const p=$('prompt').value.trim()||$('prompt').placeholder.replace(/…$/,'');const g=$('genre').value==='auto'?guessGenre(p):$('genre').value;
- openFilm(['Your film',g,p,'','','','','',g==='horror'?'hero':posterSlug(FILMS[g][0][0])],!API);});
+ const lg=g==='foreign'?$('lang').value.trim():'';if(g==='foreign'&&!lg){$('lang').focus();return;}
+ openFilm(['Your film',g,p,'','','','','',g==='horror'||g==='foreign'?'hero':posterSlug(FILMS[g][0][0]),lg],!API);});
 const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
 $('joinForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('joinMsg');
  if(location.hostname.endsWith('claude.ai')||location.protocol==='file:'){msg.textContent='This is a preview, so nothing was sent. The waitlist works on promptflix.co.uk.';return;}
