@@ -283,6 +283,8 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  .chip[data-g=anime],.chip[data-g=foreign]{display:none}
  .chips{grid-template-columns:repeat(3,minmax(0,1fr))}.chip{grid-column:auto}
 }
+#prompt::placeholder{font-style:italic;color:#b9b9b9;line-height:1.6}
+#prompt:focus::placeholder{color:#8c8c8c}
 </style>
 </head>
 <body>
@@ -305,7 +307,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
   <h1>Be your own director.</h1>
   <p class="lead">Type your idea and press Make my film. That's it. One line works. Pages work better: the more you tell us, the better your film.</p>
   <form class="askbox" id="ask">
-   <textarea id="prompt" rows="3" maxlength="40000" aria-label="Describe the film you want" placeholder="A haunted lighthouse on a stormy night…"></textarea>
+   <textarea id="prompt" rows="3" maxlength="40000" aria-label="Describe the film you want" placeholder="✎  Type your film idea here…&#10;e.g. A haunted lighthouse on a stormy night" data-example="A haunted lighthouse on a stormy night"></textarea>
    <input id="lang" class="langbox" maxlength="40" autocomplete="off" aria-label="Which language?" placeholder="Which language? Any you like: Spanish, Urdu, Welsh…" hidden>
    <div class="askrow" id="askRow"><select id="genre" aria-label="Genre"></select><select id="langSel" aria-label="Language" hidden><option value="__back">← Other genres</option><option selected>Spanish</option><option>French</option><option>Italian</option><option>Urdu</option><option>Punjabi</option><option>Hindi</option><option>Arabic</option><option>Polish</option><option>Japanese</option><option>Portuguese</option><option>German</option><option>Turkish</option><option>Bengali</option><option>Mandarin</option><option>Welsh</option><option value="other">Another language…</option></select><select id="subSel" aria-label="Kind of story" hidden><option value="">Any story</option><option>Drama</option><option>Thriller</option><option>Romance</option><option>Comedy</option><option>Horror</option><option>Mystery</option><option>Action</option><option>Sci-fi</option><option>Fantasy</option><option>Family</option></select><button type="submit">Make my film</button></div>
   </form>
@@ -678,7 +680,7 @@ $('faceFile').addEventListener('change',e=>{const file=e.target.files[0];e.targe
  img.onerror=()=>{$('uplMsg').textContent="That photo couldn't be read. Please try another.";};img.src=URL.createObjectURL(file);});
 $('faceDel').onclick=()=>{face=null;$('faceBox').hidden=true;$('faceOk').checked=false;$('faceImg').removeAttribute('src');};
 const faceBody=()=>face&&$('faceOk').checked?{face,face_name:$('faceName').value.trim()||'Me',face_consent:true}:{};
-$('ask').addEventListener('submit',e=>{e.preventDefault();if(face&&!$('faceOk').checked){$('uplMsg').textContent="Please tick to confirm the photo is of you and you're 18 or over.";$('faceOk').focus();return;}const p=$('prompt').value.trim()||$('prompt').placeholder.replace(/…$/,'');const g=$('genre').value==='auto'?guessGenre(p):$('genre').value;
+$('ask').addEventListener('submit',e=>{e.preventDefault();if(face&&!$('faceOk').checked){$('uplMsg').textContent="Please tick to confirm the photo is of you and you're 18 or over.";$('faceOk').focus();return;}const p=$('prompt').value.trim()||$('prompt').dataset.example;const g=$('genre').value==='auto'?guessGenre(p):$('genre').value;
  const lg=g==='foreign'?getLang():'';if(g==='foreign'&&!lg){$('lang').focus();return;}
  openFilm(['Your film',g,p,'','','','','',g==='horror'||g==='foreign'?'hero':g==='anime'?'tropes/anime-mecha':posterSlug(FILMS[g][0][0]),lg],!API);});
 const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
