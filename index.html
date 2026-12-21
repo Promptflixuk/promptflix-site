@@ -163,6 +163,18 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 @media(max-width:600px){.plans{grid-template-columns:1fr}}
 
 @media(max-width:700px){header{gap:8px}header nav{display:none}.logo{font-size:26px}.signup,.join{min-height:34px;padding:0 12px;font-size:13px}.cta button{flex:1 1 100%}footer{text-align:center}footer ul{justify-content:center}.faq{margin-top:0;padding-top:88px}.bill{padding-top:110px}.bill::before{background:linear-gradient(0deg,var(--bg) 5%,#0f0f10a0 50%,#00000060)}.askbox{padding:6px}.grid{gap:6px}.chip{font-size:13px;min-height:30px;padding:0 3px}.chips{gap:5px;margin-bottom:10px}.pick{padding-top:64px;padding-bottom:12px;--pw:min(100%,calc((100svh - 262px) / 4.5 * 3 + 12px))}.pick h2{margin-bottom:8px}.gnote{font-size:13px;margin-top:8px}.own{font-size:13px}.own span:first-child{font-size:26px}}
+/* Computers: one first screen like a streaming app's home: the photo fills it, your idea on the left, genres on the right. */
+@media(min-width:901px){
+ .first{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,64px);padding:84px clamp(24px,4vw,60px) 40px}
+ .first .bill{position:static;padding:0;display:block}
+ .first .bill>img{width:150%;left:auto;right:0;object-position:75% 35%}
+ .first{overflow:hidden}
+ .first .bill::before{background:linear-gradient(77deg,#000000e6 0%,#00000099 40%,#00000040 65%,#000000b3 100%),linear-gradient(0deg,var(--bg) 0%,#0f0f1000 22%)}
+ .first .billtext{position:relative;z-index:1}
+ .first .pick{position:relative;z-index:1;min-height:0;padding:16px 18px 10px;background:#0c0c0ecc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #ffffff1f;border-radius:8px;--pw:min(calc((100svh - 390px) / 4.5 * 3 + 16px),440px)}
+ .first .pick>*{max-width:var(--pw)}
+ .faq{margin-top:0;border-top:0;padding-top:96px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.poster:hover{transform:none}}
 </style>
 </head>
@@ -176,6 +188,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 </header>
 
 <main id="top">
+<div class="first">
 <section class="bill pad page">
  <img src="photos/hero.jpg" alt="">
  <div class="billtext">
@@ -197,6 +210,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  <div class="grid" id="grid" aria-live="polite"></div>
  <p class="gnote">Pick a trope and watch a 3-minute film. <button type="button" class="ownlink" id="ownLink">Or make your own</button></p>
 </section>
+</div>
 
 <div class="page last">
 <section class="faq pad" id="faq">
