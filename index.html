@@ -214,7 +214,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 @media(min-width:901px){
  .first .bill>img{width:194%;object-position:75% 12%}
  .first{padding-top:74px;padding-bottom:16px}
- .first .pick{--pw:min(calc((100svh - 296px) * 8 / 9 + 21px),640px);padding:12px 14px 8px}
+ .first .pick{--pw:min(calc((100svh - 322px) * 8 / 9 + 21px),640px);padding:12px 14px 8px}
  .first .pick h2{font-size:19px;margin-bottom:6px}
  .first .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .first .grid .side{display:flex}
@@ -285,6 +285,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 }
 #prompt::placeholder{font-style:italic;color:#b9b9b9;line-height:1.6}
 #prompt:focus::placeholder{color:#8c8c8c}
+.picksub{margin:-4px 0 8px;font-size:13px;color:#cfcfcf}
 </style>
 </head>
 <body>
@@ -324,7 +325,8 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 </section>
 
 <section class="pick pad page" id="pick">
- <h2>Pick a genre</h2>
+ <h2>Or choose a ready-made story</h2>
+ <p class="picksub">Just pick a genre and we'll do the rest.</p>
  <div class="chips" id="chips" role="group" aria-label="Genre"></div>
  <div class="siderow" id="sideRow"></div>
  <div class="grid" id="grid" aria-live="polite"></div>
