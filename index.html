@@ -65,8 +65,8 @@ h1{font-size:clamp(44px,7vw,72px)}
 .pick>*{width:100%;max-width:var(--pw)}
 .pick{--pw:min(100%,calc((100svh - 350px) / 4.5 * 3 + 16px),620px)}
 .pick h2{font-family:Inter,sans-serif;font-stretch:100%;font-weight:600;font-size:clamp(19px,1.7vw,22px);margin-bottom:12px}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
-.chip[data-g=foreign]{grid-column:span 2}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.chip{grid-column:span 2}.chip[data-g=anime],.chip[data-g=foreign]{grid-column:span 3}
 .chips::-webkit-scrollbar{display:none}
 .chip{min-height:34px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;border:1px solid #ffffff40;background:#1c1c1f;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .chip:hover{border-color:#fff}
@@ -211,14 +211,33 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 @media(max-width:700px){.plogo{height:36px}}
 @media(max-width:420px){.plogo{display:none}.billtext .pmark{display:block}}
 .pmark{display:none;height:40px;margin:0 auto 10px}
+.owntile{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:2/3;border:1px dashed #ffffff60;border-radius:4px;background:#1c1c1f;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer;padding:6px;text-align:center}
+.owntile span{font-size:28px;color:var(--pink);line-height:1}
+.owntile:hover{border-color:var(--pink)}
 @media(min-width:901px){
  .first .bill>img{width:172%}
- .first .pick{--pw:min(calc((100svh - 340px) / 4.5 * 3 + 16px),480px);padding:14px 16px 10px}
+ header{height:96px;padding-top:30px}
+ .plogo{top:calc(50% + 15px)}
+ .first{padding-top:116px}
+ .first .pick{--pw:min(calc((100svh - 390px) * 5 / 3),480px);padding:14px 16px 10px}
+ .first .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .first .grid .owntile{display:flex}
  .first .pick h2{margin-bottom:8px}
  .first .chips{gap:5px;margin-bottom:10px}
  .first .chip{min-height:30px;font-size:13px;padding:0 2px}
  .first .gnote{margin-top:6px}
 }
+/* Tidy idea box: one clean card, the words area on top, a divider, then genre and the button side by side. */
+.askbox{background:#0d0d10e6;border:1px solid #ffffff2e;border-radius:12px;padding:0;gap:0;overflow:hidden;box-shadow:0 10px 30px #0008;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.askbox:focus-within{border-color:#ffffff80}
+.askbox textarea{min-height:96px;padding:16px 18px 12px;font-size:17px}
+.askbox .langbox{margin:0;border:0;border-top:1px solid #ffffff1f;border-radius:0;background:none;padding:13px 18px}
+.askrow{gap:10px;padding:10px;border-top:1px solid #ffffff1f;background:#ffffff08}
+.askrow select{flex:0 0 38%;min-height:48px;border-radius:8px;background:#2a2a2e;border:1px solid #ffffff26;padding:0 12px;font-size:16px}
+.askrow button{min-height:48px;border-radius:8px;font-size:17px;font-weight:700;letter-spacing:.01em}
+.askrow button:hover{filter:brightness(1.08)}
+.upl{margin:14px 2px 0;font-size:17px}.upl span{font-size:15px}
+.upl+.upl{margin-top:8px}
 </style>
 </head>
 <body>
@@ -406,7 +425,7 @@ const pickFilm=f=>{const l=TROPE_FILMS[tropeKey(f)]||[];if(!l.length)return null
 const show=g=>{
  genre=g;
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g===g));
- $('grid').innerHTML=tropes(g).map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}, ${names[g]}">${posterSvg(f,g+i)}</button>`).join('');
+ $('grid').innerHTML=tropes(g).map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}, ${names[g]}">${posterSvg(f,g+i)}</button>`).join('')+`<button type="button" class="owntile" id="ownTile"><span>+</span>${g==='foreign'?'Any other language':'Make your own'}</button>`;
  $('gnoteText').textContent=g==='foreign'?'Pick a language, then describe your film.':'Pick a trope and watch a 3-minute film.';
  $('ownLink').textContent=g==='foreign'?'Or type any other language':`Or make your own ${names[g].toLowerCase()} film`;
  if($('genre').value!=='auto'||g==='foreign')$('genre').value=g;
@@ -417,7 +436,7 @@ const langBox=()=>{const fl=$('genre').value==='foreign';$('lang').hidden=!fl;$(
 const pickLanguage=l=>{$('genre').value='foreign';langBox();$('lang').value=l;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);};
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.g);});
 $('ownLink').addEventListener('click',()=>{$('genre').value=genre;langBox();if(genre==='foreign'){$('lang').value='';$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('lang').focus(),400);return;}$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;const f=tropes(genre)[b.dataset.i];if(genre==='foreign')pickLanguage(f[0]);else openTrope(f);});
+$('grid').addEventListener('click',e=>{if(e.target.closest('.owntile')){$('ownLink').click();return;}const b=e.target.closest('.poster');if(!b)return;const f=tropes(genre)[b.dataset.i];if(genre==='foreign')pickLanguage(f[0]);else openTrope(f);});
 $('genre').addEventListener('change',()=>{const v=$('genre').value;langBox();
  if(v!=='auto')show(v);if(v==='foreign')$('lang').focus();});
 
