@@ -124,7 +124,8 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .beats .n{font-size:22px;color:var(--dim);text-align:center}
 .beats b{display:block;margin-bottom:3px}.beats .d{color:#d2d2d2;font-size:15px}.beats .t{color:var(--dim);font-size:14px;white-space:nowrap}
 .note{font-size:14px;color:var(--dim);margin:18px 0 0}
-.len{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.len{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}
+@media(max-width:420px){.len button{font-size:13px}.len button b{font-size:15px}}
 .len button{flex:1;min-height:52px;border:1px solid #ffffff40;border-radius:4px;background:#1f1f22;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .len button b{display:block;font-size:17px}
 .len button{position:relative}
@@ -161,6 +162,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .myf article{background:#222;border-radius:6px;padding:16px}
 .myf h3{font-size:20px;margin-bottom:6px}
 .myf video{width:100%;border-radius:4px;margin-top:10px;background:#000}
+.myf .offer{font-size:13px;color:#cfcfcf;margin:8px 0 0}.myf .offer b{color:var(--pink)}
 .myf .dl{display:inline-block;border:0;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:10px;color:#fff;background:var(--pink);padding:10px 16px;border-radius:4px;text-decoration:none;font-weight:600}
 .acct{padding:56px clamp(16px,4vw,48px) 32px}
 .acct h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
@@ -201,11 +203,28 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  .faq{margin-top:0;border-top:0;padding-top:96px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.poster:hover{transform:none}}
+/* One page: the idea box and the genres together, with the P logo at the top middle. */
+.plogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:44px;pointer-events:none}
+.plogo img{height:100%;display:block;filter:drop-shadow(0 2px 8px #000a)}
+.askbox{max-width:75%}
+@media(max-width:900px){.first .page{min-height:0}.first .bill{min-height:0;padding-bottom:8px}.first .pick{min-height:0;padding-top:12px;--pw:100%}html{scroll-snap-type:none}.askbox{max-width:none}}
+@media(max-width:700px){.plogo{height:36px}}
+@media(max-width:420px){.plogo{display:none}.billtext .pmark{display:block}}
+.pmark{display:none;height:40px;margin:0 auto 10px}
+@media(min-width:901px){
+ .first .bill>img{width:172%}
+ .first .pick{--pw:min(calc((100svh - 340px) / 4.5 * 3 + 16px),480px);padding:14px 16px 10px}
+ .first .pick h2{margin-bottom:8px}
+ .first .chips{gap:5px;margin-bottom:10px}
+ .first .chip{min-height:30px;font-size:13px;padding:0 2px}
+ .first .gnote{margin-top:6px}
+}
 </style>
 </head>
 <body>
 <header class="pad" id="hdr">
  <a class="logo" href="#top" aria-label="PromptFlix home"><b>PROMPT</b>FLIX</a>
+ <span class="plogo" aria-hidden="true"><img src="icons/p-logo.png" alt=""></span>
  <nav><a href="#top">Home</a><a href="#pick">Genres</a><a href="#faq">How it works</a><a href="#myfilms" id="myLink" hidden>My films</a></nav>
  <button type="button" class="signup" id="openSignup">Sign up</button>
  <button type="button" class="signup" id="myBtn" hidden>My films</button>
@@ -217,6 +236,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 <section class="bill pad page">
  <img src="photos/hero.jpg" alt="">
  <div class="billtext">
+  <img class="pmark" src="icons/p-logo.png" alt="">
   <p class="eyebrow">Make your movies</p>
   <h1>Be your own director.</h1>
   <p class="lead">Type your idea and press Make my film. That's it. One line works. Pages work better: the more you tell us, the better your film.</p>
@@ -276,7 +296,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
    <div class="meta" id="sheetMeta"></div>
    <p class="syn" id="sheetPremise"></p>
    <p class="note" id="tropeMsg" hidden style="margin:0 0 14px"></p>
-   <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="1" aria-pressed="false"><b>1 min</b>£11.99</button><button type="button" data-m="3" aria-pressed="true"><b>3 min</b>£29.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 min</b>£94.99</button><button type="button" data-m="30" aria-pressed="false" disabled class="soon" aria-label="30 minutes, coming soon"><span class="tag">Coming soon</span><b>30 min</b></button></div>
+   <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="0.5" aria-pressed="false"><b>30 sec</b>£5.99</button><button type="button" data-m="1" aria-pressed="false"><b>1 min</b>£11.99</button><button type="button" data-m="3" aria-pressed="true"><b>3 min</b>£29.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 min</b>£94.99</button><button type="button" data-m="30" aria-pressed="false" disabled class="soon" aria-label="30 minutes, coming soon"><span class="tag">Coming soon</span><b>30 min</b></button></div>
    <div id="planArea" hidden>
     <p class="logl" id="sheetLog" hidden></p>
     <p class="note" id="contentNote" hidden style="margin-top:8px"></p>
@@ -403,13 +423,13 @@ $('genre').addEventListener('change',()=>{const v=$('genre').value;langBox();
 
 const faq=[
  ['What is PromptFlix?','You describe a film you’d like to watch, and PromptFlix writes it, films it with AI and adds voices and music. You get a short film made just for you.'],
- ['How long are the films?','Pick a 1-minute, 3-minute or 10-minute film. 30-minute films are coming soon.'],
+ ['How long are the films?','Pick a 30-second, 1-minute, 3-minute or 10-minute film. 30-minute films are coming soon.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery, fantasy and anime (hand-drawn animation). Each follows the shape that genre is known for. Pick Languages to have your film spoken in Spanish, Urdu, Polish or any language you like.'],
  ['Can I have my film in another language?','Yes. Pick Foreign language and type any language you like. The characters speak it, and English subtitles are added so anyone can follow. Widely spoken languages sound the most natural.'],
- ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are £2.99 a film (and will be included with 30-minute films when they arrive). Downloaded films carry a small PromptFlix logo in the corner.'],
+ ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it. Launch offer: downloads are free for a limited time. Downloaded films carry a small PromptFlix logo in the corner.'],
  ['Can I be in my own film?','Yes. Tap “Add your photo”, choose a clear photo of your face and tell us your name in the film. You become the main character. It must be a photo of you, and you must be 18 or over. Please don’t upload anyone else’s photo. We use your photo only to make your film.'],
- ['How much will it cost?','A 1-minute film is £11.99, a 3-minute film is £29.99 and a 10-minute film is £94.99. 30-minute films (£229.99) are coming soon. Want to change a scene? Reshoots are £8.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
+ ['How much will it cost?','A 30-second film is £5.99, a 1-minute film is £11.99, a 3-minute film is £29.99 and a 10-minute film is £94.99. 30-minute films (£229.99) are coming soon. Want to change a scene? Reshoots are £8.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
 $('faqList').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
@@ -420,18 +440,19 @@ const fallback=[{at:0,name:'Opening',goal:'Meet the hero.'},{at:.25,name:'Proble
 const mins=x=>{const m=Math.floor(x),s=Math.round((x-m)*60);return m+':'+String(s).padStart(2,'0');};
 let timers=[],lastFocus=null,current=null;
 const API=(document.querySelector('meta[name=promptflix-api]')?.content||'').replace(/\/$/,'');
-const PRICE={1:'£11.99',3:'£29.99',10:'£94.99',30:'£229.99'};
-const PENCE={1:1199,3:2999,10:9499,30:22999};
+const PRICE={0.5:'£5.99',1:'£11.99',3:'£29.99',10:'£94.99',30:'£229.99'};
+const PENCE={0.5:599,1:1199,3:2999,10:9499,30:22999};
 const money=p=>'£'+(p/100).toFixed(2);
 const session=()=>localStorage.getItem('pf_session');
 const auth=()=>session()?{Authorization:'Bearer '+session()}:{};
 let acct=null,acctFocus=null;
 let minutes=3,preview=null;
+const lenName=m=>m<1?'30-second':`${m}-minute`,lenShort=m=>m<1?'30 sec':`${m} min`;
 let pvRows=null;
 const payText=()=>{const cb=$('creditBtn');if(!preview||!API){cb.hidden=true;return;}
  cb.hidden=false;cb.disabled=false;
  cb.textContent=!acct?'Have credit? Sign in to pay with it':acct.balance_pence>=PENCE[minutes]?`Pay with credit (${money(acct.balance_pence)} left)`:`Top up credit to pay with it (${money(acct.balance_pence)} left)`;
- $('planNote').textContent=`This is your free preview. Pay to turn it into a ${minutes}-minute film. You'll find it in My films while it's being made.`;
+ $('planNote').textContent=`This is your free preview. Pay to turn it into a ${lenName(minutes)} film. You'll find it in My films while it's being made.`;
  $('payBtn').textContent=`Pay ${PRICE[minutes]} and make my film`;
  if(pvRows)showBeats(pvRows,minutes).forEach(li=>li.classList.add('on'));};
 const setLen=m=>{minutes=m;document.querySelectorAll('#lenPick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
@@ -441,7 +462,7 @@ const openFilm=(f,make)=>{
  timers.forEach(clearTimeout);timers=[];current=f;preview=null;
  if($('sheet').hidden)lastFocus=document.activeElement;
  $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
- $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${ALLG[f[1]]}</span>${f[9]?`<span>${esc(f[9])}</span>`:''}`;
+ $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${lenShort(minutes)}</span><span class="box">${rating[f[1]]}</span><span>${ALLG[f[1]]}</span>${f[9]?`<span>${esc(f[9])}</span>`:''}`;
  const pr=f[2].trim();$('sheetPremise').textContent=pr.length>280?pr.slice(0,280).replace(/\s+\S*$/,'')+'…':pr.replace(/\.$/,'')+'.';
  pvRows=null;$('tropeMsg').after($('lenPick'));$('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('creditBtn').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
  $('sheetWatch').hidden=true;$('tropeMsg').hidden=true;$('sheetMake').lastChild.textContent='Make it';$('sheetVid')?.remove();$('sheetImg').hidden=false;
@@ -514,9 +535,9 @@ const loadFilms=async()=>{
  let busy=false;
  const rows=await Promise.all(l.map(x=>fetch(`${API}/orders/${x.id}`).then(r=>r.ok?r.json():null).catch(()=>null)));
  $('myFilms').innerHTML=l.map((x,i)=>{const o=rows[i];if(o&&!o.film_ready&&o.status!=='failed')busy=true;
-  const dl=o?.download?.open?`<a class="dl" href="${API}/films/${x.id}/download" download>Download</a>`:`<button type="button" class="dl" data-buy="${esc(x.id)}">Download to keep · £${((o?.download?.price_pence||299)/100).toFixed(2)}</button>`;
+  const dl=o?.download?.open?(o.download.free?`<a class="dl" href="${API}/films/${x.id}/download" download>Download free</a><p class="offer"><b>Launch offer:</b> downloads are free for a limited time. Keep your film and share it anywhere.</p>`:`<a class="dl" href="${API}/films/${x.id}/download" download>Download</a>`):`<button type="button" class="dl" data-buy="${esc(x.id)}">Download to keep · £${((o?.download?.price_pence||299)/100).toFixed(2)}</button>`;
   const v=o?.film_ready?`<video controls controlslist="nodownload" preload="metadata" src="${API}/films/${x.id}/video"></video>${dl}`:'';
-  return `<article><h3>${esc(o?.title||x.title)}</h3><div class="status">${x.minutes||Math.round((o?.seconds||60)/60)} min · ${o?esc(statusText(o)):'Checking…'}</div>${o&&!o.film_ready&&o.status!=='failed'&&o.paid?`<button type="button" class="dl" data-wait="${esc(x.id)}">See progress</button>`:''}${v}</article>`;}).join('');
+  return `<article><h3>${esc(o?.title||x.title)}</h3><div class="status">${lenShort(x.minutes||(o?.seconds||60)/60)} · ${o?esc(statusText(o)):'Checking…'}</div>${o&&!o.film_ready&&o.status!=='failed'&&o.paid?`<button type="button" class="dl" data-wait="${esc(x.id)}">See progress</button>`:''}${v}</article>`;}).join('');
  clearTimeout(filmsTimer);if(busy&&!$('filmsSheet').hidden)filmsTimer=setTimeout(loadFilms,15000);
 };
 const openFilms=()=>{$('filmsSheet').hidden=false;document.body.style.overflow='hidden';$('closeFilms').focus();loadFilms();};
