@@ -333,8 +333,13 @@ let timers=[],lastFocus=null,current=null;
 const API=(document.querySelector('meta[name=promptflix-api]')?.content||'').replace(/\/$/,'');
 const PRICE={3:'£11.99',10:'£39.99',30:'£150'};
 let minutes=3,preview=null;
+let pvRows=null;
+const payText=()=>{if(!preview)return;
+ $('planNote').textContent=`This is your free preview. Pay to turn it into a ${minutes}-minute film. You'll find it in My films while it's being made.`;
+ $('payBtn').textContent=`Pay ${PRICE[minutes]} and make my film`;
+ if(pvRows)showBeats(pvRows,minutes).forEach(li=>li.classList.add('on'));};
 const setLen=m=>{minutes=m;document.querySelectorAll('#lenPick button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
- const t=$('sheetMeta').querySelector('.mins');if(t)t.textContent=m+' min';};
+ const t=$('sheetMeta').querySelector('.mins');if(t)t.textContent=m+' min';payText();};
 $('lenPick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLen(+b.dataset.m);});
 const openFilm=(f,make)=>{
  timers.forEach(clearTimeout);timers=[];current=f;preview=null;
@@ -342,7 +347,7 @@ const openFilm=(f,make)=>{
  $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
  $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
  const pr=f[2].trim();$('sheetPremise').textContent=pr.length>280?pr.slice(0,280).replace(/\s+\S*$/,'')+'…':pr.replace(/\.$/,'')+'.';
- $('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
+ pvRows=null;$('tropeMsg').after($('lenPick'));$('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
  $('sheetWatch').hidden=true;$('tropeMsg').hidden=true;$('sheetMake').lastChild.textContent='Make it';$('sheetVid')?.remove();$('sheetImg').hidden=false;
  $('sheet').hidden=false;document.body.style.overflow='hidden';$('closeSheet').focus();
  if(make)makeFilm();
@@ -388,10 +393,10 @@ const makePreview=async f=>{
   $('sheetLog').textContent=pv.logline||'';$('sheetLog').hidden=!pv.logline;
   $('contentNote').textContent=pv.content_note?'ⓘ '+pv.content_note:'';$('contentNote').hidden=!pv.content_note;
   const n=pv.plan.length||1;
-  showBeats(pv.plan.map((s,i)=>({at:i/n,name:s.beat,goal:s.action})),pv.minutes).forEach(li=>li.classList.add('on'));
-  $('progText').textContent='Your free preview is ready';
-  $('planNote').textContent=`This is your free preview. Pay to turn it into a ${pv.minutes}-minute film. You'll find it in My films while it's being made.`;
-  $('payBtn').textContent=`Pay ${PRICE[pv.minutes]||'£'+(pv.price_pence/100).toFixed(2)} and make my film`;
+  pvRows=pv.plan.map((s,i)=>({at:i/n,name:s.beat,goal:s.action}));
+  $('progText').textContent='Your free preview is ready. Pick a length, then pay.';
+  $('payForm').before($('lenPick'));$('lenPick').hidden=false;
+  setLen(pv.minutes);
   $('payForm').hidden=false;
  }catch(e){$('progBar').style.transition='';$('progBar').style.width='0';
   $('progText').textContent=/^(Sorry|That)/.test(e.message)?e.message:'Sorry, that didn’t work. Please try again in a moment.';$('sheetMake').hidden=false;$('lenPick').hidden=false;}
@@ -401,9 +406,9 @@ const showMy=()=>{$('myLink').hidden=false;$('myBtn').hidden=false;$('openSignup
 const save=x=>{const l=saved().filter(y=>y.id!==x.id);l.unshift(x);localStorage.setItem('pf_films',JSON.stringify(l.slice(0,50)));showMy();};
 $('payForm').addEventListener('submit',async e=>{e.preventDefault();if(!preview)return;
  $('payBtn').disabled=true;$('payMsg').textContent='Opening secure payment…';
- try{const r=await fetch(`${API}/orders/${preview.id}/checkout`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('payEmail').value})});
+ try{const r=await fetch(`${API}/orders/${preview.id}/checkout`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('payEmail').value,minutes})});
   const c=await r.json();if(!r.ok)throw new Error(c.detail||'error');
-  save({id:preview.id,title:preview.title,minutes:preview.minutes});location.href=c.checkout_url;}
+  save({id:preview.id,title:preview.title,minutes});location.href=c.checkout_url;}
  catch(err){$('payBtn').disabled=false;$('payMsg').textContent=/^Sorry/.test(err.message)?err.message:'Sorry, the payment page didn’t open. Please try again.';}});
 let filmsTimer=null;
 const statusText=o=>o.film_ready?'Ready to watch':o.status==='awaiting_payment'?'Waiting for payment':o.status==='failed'?'Something went wrong. We’re on it, and you won’t pay twice.':o.status==='preview'?'Not paid yet':`Making your film · ${o.shots_done} of ${o.shots_total||'…'} shots`;
