@@ -122,6 +122,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .len{display:flex;gap:8px;margin:12px 0 4px}
 .len button{flex:1;min-height:52px;border:1px solid #ffffff40;border-radius:4px;background:#1f1f22;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .len button b{display:block;font-size:17px}
+.len button.soon{opacity:.5;cursor:default}
 .len button[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
 .payrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .payrow input{flex:1 1 220px;min-height:52px;padding:0 14px;border-radius:4px;border:1px solid #ffffff40;background:#111;color:#fff;font:400 16px Inter,sans-serif}
@@ -215,7 +216,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
    <div class="meta" id="sheetMeta"></div>
    <p class="syn" id="sheetPremise"></p>
    <p class="note" id="tropeMsg" hidden style="margin:0 0 14px"></p>
-   <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="3" aria-pressed="true"><b>3 minutes</b>£11.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 minutes</b>£39.99</button><button type="button" data-m="30" aria-pressed="false"><b>30 minutes</b>£150</button></div>
+   <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="3" aria-pressed="true"><b>3 minutes</b>£11.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 minutes</b>£39.99</button><button type="button" data-m="30" aria-pressed="false" disabled class="soon"><b>30 minutes</b>Coming soon</button></div>
    <div id="planArea" hidden>
     <p class="logl" id="sheetLog" hidden></p>
     <p class="note" id="contentNote" hidden style="margin-top:8px"></p>
@@ -319,8 +320,8 @@ const faq=[
  ['How long are the films?','Pick a 3-minute or a 10-minute film. Longer films will follow as the technology improves.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
- ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are included with 30-minute films and are £2.99 for 3- and 10-minute films. Downloaded films carry a small PromptFlix logo in the corner.'],
- ['How much will it cost?','A 3-minute film is £11.99, a 10-minute film is £39.99 and a 30-minute film is £150. Longer films take a few hours to make. Want to change a scene? Reshoots are £4.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
+ ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are £2.99 a film (and will be included with 30-minute films when they arrive). Downloaded films carry a small PromptFlix logo in the corner.'],
+ ['How much will it cost?','A 3-minute film is £11.99 and a 10-minute film is £39.99. 30-minute films (£150) are coming soon. Want to change a scene? Reshoots are £4.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
 $('faqList').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
