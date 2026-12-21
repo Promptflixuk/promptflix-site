@@ -132,6 +132,27 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .payrow button{flex:1 1 220px;min-height:52px;border:0;border-radius:4px;background:var(--pink);color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
 .payrow button:disabled{opacity:.6;cursor:wait}
 .logl{font-size:17px;margin:4px 0 0}
+.wait{position:fixed;inset:0;z-index:30;background:#000;display:flex;align-items:center;justify-content:center;overflow:auto}
+.wait .wbg{position:absolute;inset:0;background:center/cover no-repeat;filter:blur(28px) brightness(.35);transform:scale(1.15)}
+.wait .wbox{position:relative;width:min(92vw,880px);display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:clamp(20px,4vw,44px);align-items:center;padding:24px}
+.wait .wposter{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;box-shadow:0 20px 60px #000c;background:#222}
+.wait .wkick{color:var(--pink);font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.wait h2{font-size:clamp(26px,4vw,40px);margin:6px 0 4px;line-height:1.1}
+.wait .wlead{color:#ccc;margin-bottom:18px}
+.wait .wbar{height:6px;background:#ffffff26;border-radius:3px;overflow:hidden}
+.wait .wbar i{display:block;height:100%;width:2%;background:var(--pink);transition:width .8s ease}
+.wait .wpct{display:flex;justify-content:space-between;color:#aaa;font-size:13px;margin:8px 0 18px}
+.wait ol{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px}
+.wait li{display:flex;gap:10px;align-items:center;color:#777}
+.wait li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid #555;flex:none;box-sizing:border-box}
+.wait li.now{color:#fff;font-weight:600}.wait li.now::before{border-color:var(--pink);border-top-color:transparent;animation:wspin .9s linear infinite}
+.wait li.done{color:#bbb}.wait li.done::before{background:var(--pink);border-color:var(--pink)}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.wait .wnote{color:#aaa;font-size:14px;border-top:1px solid #ffffff1f;padding-top:14px}
+.wait .wgo{display:inline-block;border:0;cursor:pointer;color:#fff;background:var(--pink);font:600 17px Inter,sans-serif;padding:12px 26px;border-radius:4px;margin-top:6px}
+.wait .x{position:absolute;top:14px;right:16px;z-index:1}
+@media(max-width:640px){.wait{align-items:flex-start}.wait .wbox{grid-template-columns:1fr;padding:64px 18px 28px;gap:18px}.wait .wposter{width:46vw;max-width:200px;justify-self:center}.wait .wtext{text-align:left}}
+@media(prefers-reduced-motion:reduce){.wait li.now::before{animation:none;border-top-color:var(--pink)}}
 .myf{display:grid;gap:16px}
 .myf article{background:#222;border-radius:6px;padding:16px}
 .myf h3{font-size:20px;margin-bottom:6px}
@@ -259,6 +280,16 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  </div>
 </div>
 
+<div id="waitSheet" class="wait" hidden role="dialog" aria-modal="true" aria-labelledby="waitTitle">
+ <div class="wbg" id="waitBg"></div>
+ <button type="button" class="x" id="closeWait" aria-label="Close">×</button>
+ <div class="wbox"><img class="wposter" id="waitPoster" alt="">
+  <div class="wtext"><div class="wkick" id="waitKick">Now making</div><h2 id="waitTitle">Your film</h2><p class="wlead" id="waitLead">Thanks for your order. Your film is being made.</p>
+   <div class="wbar"><i id="waitBar"></i></div><div class="wpct"><span id="waitPct">Starting…</span><span id="waitLeft"></span></div>
+   <ol id="waitSteps"><li data-s="write">Writing the script</li><li data-s="film">Filming the scenes</li><li data-s="voice">Recording the voices</li><li data-s="music">Adding the music</li><li data-s="edit">Final edit</li></ol>
+   <div id="waitDone" hidden><button type="button" class="wgo" id="waitWatch">▶ Watch now</button></div>
+   <p class="wnote" id="waitNote">You can close this page. We’ll email you when it’s ready, and it’ll be waiting in <b>My films</b>.</p></div></div>
+</div>
 <div id="filmsSheet" class="sheet" hidden>
  <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="filmsTitle">
   <button type="button" class="x" id="closeFilms" aria-label="Close">×</button>
@@ -464,11 +495,40 @@ const loadFilms=async()=>{
  $('myFilms').innerHTML=l.map((x,i)=>{const o=rows[i];if(o&&!o.film_ready&&o.status!=='failed')busy=true;
   const dl=o?.download?.open?`<a class="dl" href="${API}/films/${x.id}/download" download>Download</a>`:`<button type="button" class="dl" data-buy="${esc(x.id)}">Download to keep · £${((o?.download?.price_pence||299)/100).toFixed(2)}</button>`;
   const v=o?.film_ready?`<video controls controlslist="nodownload" preload="metadata" src="${API}/films/${x.id}/video"></video>${dl}`:'';
-  return `<article><h3>${esc(o?.title||x.title)}</h3><div class="status">${x.minutes} min · ${o?esc(statusText(o)):'Checking…'}</div>${v}</article>`;}).join('');
+  return `<article><h3>${esc(o?.title||x.title)}</h3><div class="status">${x.minutes||Math.round((o?.seconds||60)/60)} min · ${o?esc(statusText(o)):'Checking…'}</div>${o&&!o.film_ready&&o.status!=='failed'&&o.paid?`<button type="button" class="dl" data-wait="${esc(x.id)}">See progress</button>`:''}${v}</article>`;}).join('');
  clearTimeout(filmsTimer);if(busy&&!$('filmsSheet').hidden)filmsTimer=setTimeout(loadFilms,15000);
 };
 const openFilms=()=>{$('filmsSheet').hidden=false;document.body.style.overflow='hidden';$('closeFilms').focus();loadFilms();};
 const closeFilms=()=>{clearTimeout(filmsTimer);$('filmsSheet').hidden=true;document.body.style.overflow='';};
+let waitTimer=null,waitId='';
+const STEP={queued:['write',2],story:['write',4],script:['write',6],check:['write',8],shots:['write',10],pictures:['film',12],voices:['voice',84],music:['music',90],edit:['edit',95]};
+const ORDER=['write','film','voice','music','edit'];
+const showWait=o=>{
+ $('waitTitle').textContent=(o.title||'Your film').replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase());
+ if(o.film_ready){clearTimeout(waitTimer);$('waitKick').textContent='Ready';$('waitLead').textContent='Your film is ready to watch.';$('waitBar').style.width='100%';$('waitPct').textContent='100%';$('waitLeft').textContent='';
+  $('waitSteps').querySelectorAll('li').forEach(li=>li.className='done');$('waitDone').hidden=false;$('waitNote').hidden=true;return;}
+ if(o.status==='failed'){$('waitKick').textContent='Hold on';$('waitLead').textContent='Something went wrong while making your film. We’re on it, and you won’t pay twice.';$('waitNote').hidden=false;return;}
+ if(o.status==='awaiting_payment'||o.status==='preview'){$('waitLead').textContent='Waiting for your payment to come through…';}
+ else $('waitLead').textContent='Thanks for your order. Your film is being made.';
+ const [step,base]=STEP[o.stage||o.status]||['write',2];
+ let pct=base;if(step==='film'&&o.shots_total)pct=12+Math.round(70*o.shots_done/o.shots_total);
+ $('waitBar').style.width=pct+'%';$('waitPct').textContent=pct+'%';
+ const mins=Math.max(1,Math.round((o.seconds||60)/60));const left=Math.max(1,Math.round((100-pct)/100*(6+mins*4)));
+ $('waitLeft').textContent=pct<95?`about ${left} min left`:'almost there';
+ const at=ORDER.indexOf(step);$('waitSteps').querySelectorAll('li').forEach((li,i)=>li.className=i<at?'done':i===at?'now':'');
+};
+const pollWait=async()=>{clearTimeout(waitTimer);if($('waitSheet').hidden)return;
+ try{const r=await fetch(`${API}/orders/${waitId}`);if(r.ok)showWait(await r.json());}catch{}
+ if(!$('waitSheet').hidden&&$('waitDone').hidden)waitTimer=setTimeout(pollWait,10000);};
+const openWait=id=>{waitId=id;const x=saved().find(y=>y.id===id);
+ $('waitPoster').src=`${API}/films/${id}/poster`;$('waitBg').style.backgroundImage=`url("${API}/films/${id}/poster")`;
+ $('waitTitle').textContent=x?.title||'Your film';$('waitDone').hidden=true;$('waitNote').hidden=false;$('waitKick').textContent='Now making';
+ $('waitSheet').hidden=false;document.body.style.overflow='hidden';$('closeWait').focus();pollWait();};
+const closeWait=()=>{clearTimeout(waitTimer);$('waitSheet').hidden=true;document.body.style.overflow='';};
+$('closeWait').addEventListener('click',closeWait);
+$('waitWatch').addEventListener('click',()=>{closeWait();openFilms();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('waitSheet').hidden)closeWait();});
+$('myFilms').addEventListener('click',e=>{const a=e.target.closest('[data-wait]');if(a){closeFilms();openWait(a.dataset.wait);}});
 $('myLink').addEventListener('click',e=>{e.preventDefault();openFilms();});
 $('myBtn').addEventListener('click',openFilms);
 $('closeFilms').addEventListener('click',closeFilms);
@@ -481,12 +541,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('filmsSheet').hidden)clos
 if(API){document.querySelector('header .join').hidden=true;if(saved().length)showMy();$('openSignup').textContent=session()?'Account':'Sign in';
  const q=new URLSearchParams(location.search),tok=q.get('signin'),ord=q.get('order')||'';
  if(tok||ord)history.replaceState(null,'',location.pathname);
- (async()=>{
+ setTimeout(async()=>{
   if(tok){try{const r=await fetch(API+'/auth/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok})});const c=await r.json();
    if(!r.ok)throw new Error(c.detail);localStorage.setItem('pf_session',c.session);acct=c.account;}
    catch(err){openAcct();$('acctMsg').textContent=err?.message||'That sign-in link didn’t work. Please ask for a new one.';return;}}
   await refreshAcct();
-  if(tok||ord.startsWith('cr'))openAcct();else if(ord)openFilms();})();}
+  if(tok||ord.startsWith('cr'))openAcct();else if(/^[0-9a-f]{12}$/.test(ord)){if(!saved().some(y=>y.id===ord))save({id:ord,title:'Your film',minutes:''});openWait(ord);}else if(ord)openFilms();});}
 $('sheetWatch').addEventListener('click',watchTrope);
 const close=()=>{timers.forEach(clearTimeout);$('sheetVid')?.remove();$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus();};
 $('closeSheet').addEventListener('click',close);
