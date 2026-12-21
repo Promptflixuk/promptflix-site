@@ -132,7 +132,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .myf article{background:#222;border-radius:6px;padding:16px}
 .myf h3{font-size:20px;margin-bottom:6px}
 .myf video{width:100%;border-radius:4px;margin-top:10px;background:#000}
-.myf a.dl{display:inline-block;margin-top:10px;color:#fff;background:var(--pink);padding:10px 16px;border-radius:4px;text-decoration:none;font-weight:600}
+.myf .dl{display:inline-block;border:0;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:10px;color:#fff;background:var(--pink);padding:10px 16px;border-radius:4px;text-decoration:none;font-weight:600}
 .acct{padding:56px clamp(16px,4vw,48px) 32px}
 .acct h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
 .acct>p{color:#ddd;margin:0 0 20px}
@@ -319,7 +319,7 @@ const faq=[
  ['How long are the films?','Pick a 3-minute or a 10-minute film. Longer films will follow as the technology improves.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
- ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. You can also download it and share it, on YouTube or anywhere else, to show people what you’ve made. Downloaded films carry a small PromptFlix logo in the corner.'],
+ ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are included with 30-minute films and are £2.99 for 3- and 10-minute films. Downloaded films carry a small PromptFlix logo in the corner.'],
  ['How much will it cost?','A 3-minute film is £11.99, a 10-minute film is £39.99 and a 30-minute film is £150. Longer films take a few hours to make. Want to change a scene? Reshoots are £4.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
@@ -418,7 +418,8 @@ const loadFilms=async()=>{
  let busy=false;
  const rows=await Promise.all(l.map(x=>fetch(`${API}/orders/${x.id}`).then(r=>r.ok?r.json():null).catch(()=>null)));
  $('myFilms').innerHTML=l.map((x,i)=>{const o=rows[i];if(o&&!o.film_ready&&o.status!=='failed')busy=true;
-  const v=o?.film_ready?`<video controls preload="metadata" src="${API}/films/${x.id}/video"></video><a class="dl" href="${API}/films/${x.id}/video" download>Download</a>`:'';
+  const dl=o?.download?.open?`<a class="dl" href="${API}/films/${x.id}/download" download>Download</a>`:`<button type="button" class="dl" data-buy="${esc(x.id)}">Download to keep · £${((o?.download?.price_pence||299)/100).toFixed(2)}</button>`;
+  const v=o?.film_ready?`<video controls controlslist="nodownload" preload="metadata" src="${API}/films/${x.id}/video"></video>${dl}`:'';
   return `<article><h3>${esc(o?.title||x.title)}</h3><div class="status">${x.minutes} min · ${o?esc(statusText(o)):'Checking…'}</div>${v}</article>`;}).join('');
  clearTimeout(filmsTimer);if(busy&&!$('filmsSheet').hidden)filmsTimer=setTimeout(loadFilms,15000);
 };
@@ -427,6 +428,10 @@ const closeFilms=()=>{clearTimeout(filmsTimer);$('filmsSheet').hidden=true;docum
 $('myLink').addEventListener('click',e=>{e.preventDefault();openFilms();});
 $('myBtn').addEventListener('click',openFilms);
 $('closeFilms').addEventListener('click',closeFilms);
+$('myFilms').addEventListener('click',async e=>{const b=e.target.closest('[data-buy]');if(!b)return;
+ b.disabled=true;b.textContent='Opening secure payment…';
+ try{const r=await fetch(`${API}/films/${b.dataset.buy}/download`,{method:'POST'});const c=await r.json();if(!r.ok)throw new Error(c.detail);location.href=c.checkout_url;}
+ catch{b.disabled=false;b.textContent='Sorry, that didn’t open. Tap to try again.';}});
 $('filmsSheet').addEventListener('click',e=>{if(e.target===$('filmsSheet'))closeFilms();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('filmsSheet').hidden)closeFilms();});
 if(API){if(saved().length)showMy();
