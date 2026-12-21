@@ -98,6 +98,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .sheet{position:fixed;inset:0;z-index:20;background:#000000b8;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
 .sheet[hidden]{display:none}
 [hidden]{display:none!important}
+#myBtn{margin-left:0}
 .sheetbox{position:relative;background:#181818;border-radius:8px;max-width:850px;width:100%;overflow:hidden;box-shadow:0 10px 40px #000}
 .shead{position:relative;aspect-ratio:16/8;background:#000}
 .shead img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -147,6 +148,16 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .plan b{font-size:18px}.plan span{display:block;color:var(--dim);font-size:14px;margin-top:6px}
 .acct label.f{display:block;font-size:14px;color:#ddd;margin-bottom:6px}
 .acct input[type=text],.acct input[type=email]{width:100%;min-height:50px;background:#111;border:1px solid #808080;border-radius:4px;color:var(--ink);font:16px Inter,sans-serif;padding:0 14px;margin-bottom:14px}
+.acct .age{display:flex;gap:10px;align-items:center;font-size:15px;color:#ddd;margin:2px 0 16px}
+.acct .age input{width:20px;height:20px;accent-color:var(--pink)}
+.bal{display:flex;justify-content:space-between;align-items:baseline;background:#111;border:1px solid #ffffff30;border-radius:4px;padding:14px 16px}
+.bal b{font-size:26px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.packs button{min-height:64px;border:1px solid #ffffff40;border-radius:4px;background:#1f1f22;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.packs button b{display:block;font-size:18px}
+.packs button i{display:block;font-style:normal;color:var(--pink);font-size:12px;font-weight:600;margin-top:2px}
+.acct .out{margin-top:22px;background:none;border:0;color:#bbb;text-decoration:underline;font:14px Inter,sans-serif;cursor:pointer;padding:0}
+.paycredit{width:100%;min-height:50px;margin-top:10px;border:1px solid var(--pink);border-radius:4px;background:none;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 .acct .go{width:100%;min-height:52px;border:0;border-radius:4px;background:var(--pink);color:#fff;font:600 18px Inter,sans-serif;cursor:pointer}
 #acctMsg{min-height:1.5em;margin-top:12px;color:#ddd}
 @media(max-width:600px){.plans{grid-template-columns:1fr}}
@@ -227,6 +238,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
     <ol class="beats" id="sheetBeats"></ol>
     <p class="note" id="planNote">This is the story plan for your film. Turning it into video is the part we're building now.</p>
     <form class="payrow" id="payForm" hidden><input type="email" id="payEmail" placeholder="Email for your receipt" aria-label="Email for your receipt" autocomplete="email" required><button type="submit" id="payBtn">Pay and make my film</button></form>
+    <button type="button" class="paycredit" id="creditBtn" hidden></button>
     <p class="status" id="payMsg" aria-live="polite"></p>
    </div>
   </div>
@@ -245,17 +257,25 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
   <button type="button" class="x" id="closeAcct" aria-label="Close">×</button>
   <form class="acct" id="acctForm">
-   <h2 id="acctTitle">Create your account</h2>
-   <p>Add your details. You'll see the price before you make each film.</p>
-   <div class="plan" style="border-color:var(--pink);box-shadow:0 0 0 1px var(--pink);margin-bottom:20px;cursor:default"><b>Pay per film</b><span>Pay only when you make a film. No subscription, nothing to cancel.</span></div>
-   <label class="f" for="acctName">Your name</label>
-   <input type="text" id="acctName" autocomplete="name" required>
+   <h2 id="acctTitle">Sign in</h2>
+   <p>Enter your email and we'll send you a link to sign in. No password needed. Your account keeps your films and your credit on every device.</p>
    <label class="f" for="acctEmail">Email address</label>
    <input type="email" id="acctEmail" autocomplete="email" required>
-   <button type="submit" class="go">Create account ›</button>
+   <label class="age"><input type="checkbox" id="acctAdult" required> I'm 18 or over</label>
+   <button type="submit" class="go">Email me a sign-in link ›</button>
    <div id="acctMsg" aria-live="polite"></div>
-   <p class="note">Card payments will be handled by Stripe, a secure payment company, so PromptFlix never sees your card number. Prices will be shown before you pay.</p>
+   <p class="note">Payments are handled by Stripe, a secure payment company, so PromptFlix never sees your card number.</p>
   </form>
+  <div class="acct" id="acctView" hidden>
+   <h2>Your account</h2>
+   <p id="acctWho"></p>
+   <div class="bal"><span>Credit</span><b id="acctBal">£0.00</b></div>
+   <h3 style="margin:22px 0 10px">Buy credit</h3>
+   <div class="packs" id="packs"></div>
+   <p class="note">Credit never runs out. Use it on any film; you'll see the price before you pay.</p>
+   <div id="packMsg" aria-live="polite"></div>
+   <button type="button" class="out" id="signOut">Sign out</button>
+  </div>
  </div>
 </div>
 
@@ -335,9 +355,16 @@ const mins=x=>{const m=Math.floor(x),s=Math.round((x-m)*60);return m+':'+String(
 let timers=[],lastFocus=null,current=null;
 const API=(document.querySelector('meta[name=promptflix-api]')?.content||'').replace(/\/$/,'');
 const PRICE={1:'£11.99',3:'£14.99',10:'£49.99',30:'£150'};
+const PENCE={1:1199,3:1499,10:4999,30:15000};
+const money=p=>'£'+(p/100).toFixed(2);
+const session=()=>localStorage.getItem('pf_session');
+const auth=()=>session()?{Authorization:'Bearer '+session()}:{};
+let acct=null,acctFocus=null;
 let minutes=3,preview=null;
 let pvRows=null;
-const payText=()=>{if(!preview)return;
+const payText=()=>{const cb=$('creditBtn');if(!preview||!API){cb.hidden=true;return;}
+ cb.hidden=false;cb.disabled=false;
+ cb.textContent=!acct?'Have credit? Sign in to pay with it':acct.balance_pence>=PENCE[minutes]?`Pay with credit (${money(acct.balance_pence)} left)`:`Top up credit to pay with it (${money(acct.balance_pence)} left)`;
  $('planNote').textContent=`This is your free preview. Pay to turn it into a ${minutes}-minute film. You'll find it in My films while it's being made.`;
  $('payBtn').textContent=`Pay ${PRICE[minutes]} and make my film`;
  if(pvRows)showBeats(pvRows,minutes).forEach(li=>li.classList.add('on'));};
@@ -350,7 +377,7 @@ const openFilm=(f,make)=>{
  $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
  $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${minutes} min</span><span class="box">${rating[f[1]]}</span><span>${names[f[1]]}</span>`;
  const pr=f[2].trim();$('sheetPremise').textContent=pr.length>280?pr.slice(0,280).replace(/\s+\S*$/,'')+'…':pr.replace(/\.$/,'')+'.';
- pvRows=null;$('tropeMsg').after($('lenPick'));$('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
+ pvRows=null;$('tropeMsg').after($('lenPick'));$('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('creditBtn').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
  $('sheetWatch').hidden=true;$('tropeMsg').hidden=true;$('sheetMake').lastChild.textContent='Make it';$('sheetVid')?.remove();$('sheetImg').hidden=false;
  $('sheet').hidden=false;document.body.style.overflow='hidden';$('closeSheet').focus();
  if(make)makeFilm();
@@ -405,11 +432,11 @@ const makePreview=async f=>{
   $('progText').textContent=/^(Sorry|That)/.test(e.message)?e.message:'Sorry, that didn’t work. Please try again in a moment.';$('sheetMake').hidden=false;$('lenPick').hidden=false;}
 };
 const saved=()=>{try{return JSON.parse(localStorage.getItem('pf_films')||'[]')}catch{return[]}};
-const showMy=()=>{$('myLink').hidden=false;$('myBtn').hidden=false;$('openSignup').hidden=true;};
+const showMy=()=>{$('myLink').hidden=false;$('myBtn').hidden=false;if(!API)$('openSignup').hidden=true;};
 const save=x=>{const l=saved().filter(y=>y.id!==x.id);l.unshift(x);localStorage.setItem('pf_films',JSON.stringify(l.slice(0,50)));showMy();};
 $('payForm').addEventListener('submit',async e=>{e.preventDefault();if(!preview)return;
  $('payBtn').disabled=true;$('payMsg').textContent='Opening secure payment…';
- try{const r=await fetch(`${API}/orders/${preview.id}/checkout`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('payEmail').value,minutes})});
+ try{const r=await fetch(`${API}/orders/${preview.id}/checkout`,{method:'POST',headers:{'Content-Type':'application/json',...auth()},body:JSON.stringify({email:$('payEmail').value,minutes})});
   const c=await r.json();if(!r.ok)throw new Error(c.detail||'error');
   save({id:preview.id,title:preview.title,minutes});location.href=c.checkout_url;}
  catch(err){$('payBtn').disabled=false;$('payMsg').textContent=/^Sorry/.test(err.message)?err.message:'Sorry, the payment page didn’t open. Please try again.';}});
@@ -437,8 +464,15 @@ $('myFilms').addEventListener('click',async e=>{const b=e.target.closest('[data-
  catch{b.disabled=false;b.textContent='Sorry, that didn’t open. Tap to try again.';}});
 $('filmsSheet').addEventListener('click',e=>{if(e.target===$('filmsSheet'))closeFilms();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('filmsSheet').hidden)closeFilms();});
-if(API){if(saved().length)showMy();
- const q=new URLSearchParams(location.search);if(q.get('order')){history.replaceState(null,'',location.pathname);openFilms();}}
+if(API){document.querySelector('header .join').hidden=true;if(saved().length)showMy();$('openSignup').textContent=session()?'Account':'Sign in';
+ const q=new URLSearchParams(location.search),tok=q.get('signin'),ord=q.get('order')||'';
+ if(tok||ord)history.replaceState(null,'',location.pathname);
+ (async()=>{
+  if(tok){try{const r=await fetch(API+'/auth/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok})});const c=await r.json();
+   if(!r.ok)throw new Error(c.detail);localStorage.setItem('pf_session',c.session);acct=c.account;}
+   catch(err){openAcct();$('acctMsg').textContent=err?.message||'That sign-in link didn’t work. Please ask for a new one.';return;}}
+  await refreshAcct();
+  if(tok||ord.startsWith('cr'))openAcct();else if(ord)openFilms();})();}
 $('sheetWatch').addEventListener('click',watchTrope);
 const close=()=>{timers.forEach(clearTimeout);$('sheetVid')?.remove();$('sheet').hidden=true;document.body.style.overflow='';lastFocus?.focus();};
 $('closeSheet').addEventListener('click',close);
@@ -454,14 +488,40 @@ $('joinForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.t
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'waitlist',email:$('email').value,'bot-field':f.querySelector('[name=bot-field]').value}).toString()});
   if(!r.ok)throw 0;msg.textContent='Thanks, you’re on the list. We’ll email you when you can make your first film.';f.reset();}
  catch{msg.textContent='Sorry, that didn’t go through. Please try again in a moment.';}});
-let acctFocus=null;
-const openAcct=()=>{acctFocus=document.activeElement;$('acctSheet').hidden=false;document.body.style.overflow='hidden';$('acctName').focus();};
+const openAcct=()=>{acctFocus=document.activeElement;$('acctSheet').hidden=false;document.body.style.overflow='hidden';
+ const inn=!!acct;$('acctForm').hidden=inn;$('acctView').hidden=!inn;if(inn){showAcct();refreshAcct();}else $('acctEmail').focus();};
 const closeAcct=()=>{$('acctSheet').hidden=true;document.body.style.overflow='';acctFocus?.focus();};
 $('openSignup').addEventListener('click',openAcct);
 $('closeAcct').addEventListener('click',closeAcct);
 $('acctSheet').addEventListener('click',e=>{if(e.target===$('acctSheet'))closeAcct();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('acctSheet').hidden)closeAcct();});
-$('acctForm').addEventListener('submit',e=>{e.preventDefault();$('acctMsg').textContent='Thanks! Accounts and payments aren’t open yet, so nothing was saved or charged.';});
+$('acctForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('acctMsg');
+ if(!API){m.textContent='Thanks! Accounts aren’t open yet, so nothing was saved.';return;}
+ m.textContent='Sending…';
+ try{const r=await fetch(API+'/auth/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('acctEmail').value,adult:$('acctAdult').checked})});
+  const c=await r.json();if(!r.ok)throw new Error(c.detail);
+  m.textContent='Check your email: we’ve sent you a link to sign in. It works for 30 minutes.';}
+ catch(err){m.textContent=/^(Sorry|That|Please)/.test(err?.message||'')?err.message:'Sorry, that didn’t work. Please try again.';}});
+const showAcct=()=>{if(!acct)return;$('acctWho').textContent='Signed in as '+acct.email;$('acctBal').textContent=money(acct.balance_pence);
+ $('packs').innerHTML=acct.packs.map(k=>`<button type="button" data-pack="${k.id}"><b>${money(k.price_pence)}</b>get ${money(k.credit_pence)}<i>+${Math.round((k.credit_pence/k.price_pence-1)*100)}% extra</i></button>`).join('');
+ $('openSignup').textContent='Account';payText();};
+const refreshAcct=async()=>{if(!API||!session())return;
+ try{const r=await fetch(API+'/account',{headers:auth()});if(r.status===401){signOut();return;}if(!r.ok)return;
+  acct=await r.json();acct.films.forEach(f=>{if(!saved().some(y=>y.id===f.id))save(f);});showAcct();}catch{}};
+const signOut=()=>{localStorage.removeItem('pf_session');acct=null;$('openSignup').textContent='Sign in';$('acctForm').hidden=false;$('acctView').hidden=true;payText();};
+$('signOut').addEventListener('click',signOut);
+$('packs').addEventListener('click',async e=>{const b=e.target.closest('[data-pack]');if(!b)return;$('packMsg').textContent='Opening secure payment…';
+ try{const r=await fetch(API+'/credits/checkout',{method:'POST',headers:{'Content-Type':'application/json',...auth()},body:JSON.stringify({pack:b.dataset.pack})});
+  const c=await r.json();if(!r.ok)throw new Error(c.detail);location.href=c.checkout_url;}
+ catch(err){$('packMsg').textContent=/^Sorry/.test(err?.message||'')?err.message:'Sorry, the payment page didn’t open. Please try again.';}});
+$('creditBtn').addEventListener('click',async()=>{if(!preview)return;const b=$('creditBtn');
+ if(!acct){openAcct();return;}
+ if(acct.balance_pence<(PENCE[minutes]||0)){openAcct();return;}
+ b.disabled=true;$('payMsg').textContent='Paying with your credit…';
+ try{const r=await fetch(`${API}/orders/${preview.id}/checkout`,{method:'POST',headers:{'Content-Type':'application/json',...auth()},body:JSON.stringify({minutes,use_credit:true})});
+  const c=await r.json();if(!r.ok)throw new Error(c.detail);
+  acct.balance_pence=c.balance_pence;save({id:preview.id,title:preview.title,minutes});close();openFilms();}
+ catch(err){b.disabled=false;$('payMsg').textContent=/^(Sorry|Not enough|Please)/.test(err?.message||'')?err.message:'Sorry, that didn’t work. Please try again.';}});
 show('horror');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
