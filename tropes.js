@@ -99,6 +99,29 @@ window.TROPES = {
     ["The Curse", "A spell of doom hangs over the land, and time is running out to break it."],
     ["Sword and Sorcery", "A wandering warrior, a sorcerer's tower and a sword with a mind of its own."],
     ["Myths and Gods", "Ancient gods walk among people, and a mortal is caught in their war."]
+  ],
+  anime: [
+    ["Mecha", "A teenager is chosen to pilot a giant machine, and the war won't wait for them to be ready."],
+    ["Magical Girl", "An ordinary girl gets a power she never asked for, and a city that needs it."],
+    ["Isekai", "Someone wakes up in another world, with new rules and no way home."],
+    ["Spirit World", "A child wanders into a world of spirits and must find the way back before forgetting her name."],
+    ["Battle Tournament", "An underdog trains to beat rivals far stronger than them."],
+    ["Slice of Life", "Small, warm days in a seaside town, where little moments mean everything."],
+    ["Samurai", "A wandering swordsman with a past he can't outrun."],
+    ["Cyberpunk", "Neon streets, hackers and a city run by machines."],
+    ["School Romance", "Two students, one unsent letter and the last term before everything changes."]
+  ],
+  // Languages: each "trope" is a language. Picking one sets the film's language.
+  foreign: [
+    ["Spanish", "Your film spoken in Spanish."],
+    ["French", "Your film spoken in French."],
+    ["Italian", "Your film spoken in Italian."],
+    ["Urdu", "Your film spoken in Urdu."],
+    ["Punjabi", "Your film spoken in Punjabi."],
+    ["Hindi", "Your film spoken in Hindi."],
+    ["Arabic", "Your film spoken in Arabic."],
+    ["Polish", "Your film spoken in Polish."],
+    ["Japanese", "Your film spoken in Japanese."]
   ]
 };
 

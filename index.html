@@ -65,7 +65,8 @@ h1{font-size:clamp(44px,7vw,72px)}
 .pick>*{width:100%;max-width:var(--pw)}
 .pick{--pw:min(100%,calc((100svh - 350px) / 4.5 * 3 + 16px),620px)}
 .pick h2{font-family:Inter,sans-serif;font-stretch:100%;font-weight:600;font-size:clamp(19px,1.7vw,22px);margin-bottom:12px}
-.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.chip[data-g=foreign]{grid-column:span 2}
 .chips::-webkit-scrollbar{display:none}
 .chip{min-height:34px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px;border:1px solid #ffffff40;background:#1c1c1f;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .chip:hover{border-color:#fff}
@@ -240,7 +241,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
  <h2>Pick a genre</h2>
  <div class="chips" id="chips" role="group" aria-label="Genre"></div>
  <div class="grid" id="grid" aria-live="polite"></div>
- <p class="gnote">Pick a trope and watch a 3-minute film. <button type="button" class="ownlink" id="ownLink">Or make your own</button></p>
+ <p class="gnote"><span id="gnoteText">Pick a trope and watch a 3-minute film.</span> <button type="button" class="ownlink" id="ownLink">Or make your own</button></p>
 </section>
 </div>
 
@@ -340,15 +341,15 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 <script>
 {
 const $=id=>document.getElementById(id);
-const names={horror:'Horror',thriller:'Thriller',comedy:'Comedy',romance:'Romance',scifi:'Sci-fi',drama:'Drama',action:'Action',mystery:'Mystery',fantasy:'Fantasy'};
-const ALLG={...names,foreign:'Foreign language'};
-const rating={foreign:'12',horror:'15',thriller:'15',comedy:'12',romance:'12',scifi:'12',drama:'12',action:'15',mystery:'12',fantasy:'PG'};
+const names={horror:'Horror',thriller:'Thriller',comedy:'Comedy',romance:'Romance',scifi:'Sci-fi',drama:'Drama',action:'Action',mystery:'Mystery',fantasy:'Fantasy',anime:'Anime',foreign:'Languages'};
+const ALLG=names;
+const rating={foreign:'12',horror:'15',thriller:'15',comedy:'12',romance:'12',scifi:'12',drama:'12',action:'15',mystery:'12',fantasy:'PG',anime:'12'};
 const photo=f=>'photos/'+(f[8]||posterSlug(f[0]))+'.jpg';
 let genre='horror';
 
 $('chips').innerHTML=Object.entries(names).map(([k,v])=>`<button type="button" class="chip" data-g="${k}" aria-pressed="false">${v}</button>`).join('');
 $('genre').innerHTML='<option value="auto">Any genre</option>'+Object.entries(ALLG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
-const KEYS={horror:'haunt ghost demon monster zombie curse possess creepy scream blood witch vampire',thriller:'kidnap spy hostage chase heist stalker bomb conspiracy assassin hacker',comedy:'funny comedy hilarious prank awkward mishap silly wedding disaster',romance:'love romance date kiss wedding crush heart relationship',scifi:'space alien robot future planet spaceship time travel android galaxy',drama:'family grief loss illness divorce memory struggle choir',action:'fight explosion car chase mission soldier battle rescue gun',mystery:'murder detective clue missing disappear secret who did',fantasy:'dragon magic wizard kingdom fairy spell quest elf sword'};
+const KEYS={horror:'haunt ghost demon monster zombie curse possess creepy scream blood witch vampire',thriller:'kidnap spy hostage chase heist stalker bomb conspiracy assassin hacker',comedy:'funny comedy hilarious prank awkward mishap silly wedding disaster',romance:'love romance date kiss wedding crush heart relationship',scifi:'space alien robot future planet spaceship time travel android galaxy',drama:'family grief loss illness divorce memory struggle choir',action:'fight explosion car chase mission soldier battle rescue gun',mystery:'murder detective clue missing disappear secret who did',fantasy:'dragon magic wizard kingdom fairy spell quest elf sword',anime:'anime manga mecha samurai ninja isekai shonen cartoon animated'};
 const guessGenre=t=>{t=t.toLowerCase();let best='horror',n=0;for(const[g,w]of Object.entries(KEYS)){const c=w.split(' ').filter(x=>t.includes(x)).length;if(c>n){n=c;best=g}}return best;};
 const grow=()=>{const a=$('prompt');a.style.height='auto';a.style.height=Math.min(a.scrollHeight,innerHeight*.4)+'px';};
 $('prompt').addEventListener('input',grow);
@@ -386,20 +387,25 @@ const show=g=>{
  genre=g;
  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g===g));
  $('grid').innerHTML=tropes(g).map((f,i)=>`<button type="button" class="poster" data-i="${i}" aria-label="${f[0]}, ${names[g]}">${posterSvg(f,g+i)}</button>`).join('');
- $('ownLink').textContent=`Or make your own ${names[g].toLowerCase()} film`;
- if($('genre').value!=='auto')$('genre').value=g;
+ $('gnoteText').textContent=g==='foreign'?'Pick a language, then describe your film.':'Pick a trope and watch a 3-minute film.';
+ $('ownLink').textContent=g==='foreign'?'Or type any other language':`Or make your own ${names[g].toLowerCase()} film`;
+ if($('genre').value!=='auto'||g==='foreign')$('genre').value=g;
+ langBox();
 };
+const langBox=()=>{const fl=$('genre').value==='foreign';$('lang').hidden=!fl;$('lang').required=fl;};
+// Languages: each poster is a language; picking one sets the film's language and takes you to the idea box.
+const pickLanguage=l=>{$('genre').value='foreign';langBox();$('lang').value=l;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);};
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(c.dataset.g);});
-$('ownLink').addEventListener('click',()=>{$('genre').value=genre;$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.poster');if(b)openTrope(tropes(genre)[b.dataset.i]);});
-$('genre').addEventListener('change',()=>{const v=$('genre').value,fl=v==='foreign';$('lang').hidden=!fl;$('lang').required=fl;
- if(fl)$('lang').focus();else if(v!=='auto')show(v);});
+$('ownLink').addEventListener('click',()=>{$('genre').value=genre;langBox();if(genre==='foreign'){$('lang').value='';$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('lang').focus(),400);return;}$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;const f=tropes(genre)[b.dataset.i];if(genre==='foreign')pickLanguage(f[0]);else openTrope(f);});
+$('genre').addEventListener('change',()=>{const v=$('genre').value;langBox();
+ if(v!=='auto')show(v);if(v==='foreign')$('lang').focus();});
 
 const faq=[
  ['What is PromptFlix?','You describe a film you’d like to watch, and PromptFlix writes it, films it with AI and adds voices and music. You get a short film made just for you.'],
  ['How long are the films?','Pick a 1-minute, 3-minute or 10-minute film. 30-minute films are coming soon.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
- ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
+ ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery, fantasy and anime (hand-drawn animation). Each follows the shape that genre is known for. Pick Languages to have your film spoken in Spanish, Urdu, Polish or any language you like.'],
  ['Can I have my film in another language?','Yes. Pick Foreign language and type any language you like. The characters speak it, and English subtitles are added so anyone can follow. Widely spoken languages sound the most natural.'],
  ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are £2.99 a film (and will be included with 30-minute films when they arrive). Downloaded films carry a small PromptFlix logo in the corner.'],
  ['Can I be in my own film?','Yes. Tap “Add your photo”, choose a clear photo of your face and tell us your name in the film. You become the main character. It must be a photo of you, and you must be 18 or over. Please don’t upload anyone else’s photo. We use your photo only to make your film.'],
@@ -579,7 +585,7 @@ $('faceDel').onclick=()=>{face=null;$('faceBox').hidden=true;$('faceOk').checked
 const faceBody=()=>face&&$('faceOk').checked?{face,face_name:$('faceName').value.trim()||'Me',face_consent:true}:{};
 $('ask').addEventListener('submit',e=>{e.preventDefault();if(face&&!$('faceOk').checked){$('uplMsg').textContent="Please tick to confirm the photo is of you and you're 18 or over.";$('faceOk').focus();return;}const p=$('prompt').value.trim()||$('prompt').placeholder.replace(/…$/,'');const g=$('genre').value==='auto'?guessGenre(p):$('genre').value;
  const lg=g==='foreign'?$('lang').value.trim():'';if(g==='foreign'&&!lg){$('lang').focus();return;}
- openFilm(['Your film',g,p,'','','','','',g==='horror'||g==='foreign'?'hero':posterSlug(FILMS[g][0][0]),lg],!API);});
+ openFilm(['Your film',g,p,'','','','','',g==='horror'||g==='foreign'?'hero':g==='anime'?'tropes/anime-mecha':posterSlug(FILMS[g][0][0]),lg],!API);});
 const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
 $('joinForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=$('joinMsg');
  if(location.hostname.endsWith('claude.ai')||location.protocol==='file:'){msg.textContent='This is a preview, so nothing was sent. The waitlist works on promptflix.co.uk.';return;}

@@ -90,6 +90,12 @@ window.FILMS = {
     ["The Glass Mountain", "fantasy", "Three sisters climb a glass mountain to rescue their brother", "", "#160a24", "#5a2a6a", "#ffb347", "crown"],
     ["The Dragon Upstairs", "fantasy", "A dragon takes a room above a village bakery", "", "#160a24", "#5a2a6a", "#ffb347", "crown"],
     ["The Moon Orchard", "fantasy", "A gardener tends an orchard whose fruit grants one wish each full moon", "Be careful what you pick.", "#0c0a24", "#2a2a6a", "#e8e2ff", "forest"]
+  ],
+  anime: [
+    ["Skybreaker", "anime", "A girl who can hear the wind races a storm to save her island", "", "#0b1530", "#3a4a9a", "#ffd36b", "forest"]
+  ],
+  foreign: [
+    ["Far From Home", "foreign", "A story told in the language you choose", "", "#1a1208", "#6a4a2a", "#ffcf8a", "forest"]
   ]
 };
 
@@ -102,7 +108,9 @@ window.GENRE_FONT = {
   drama: "'Libre Baskerville', Georgia, serif",
   action: "'Bebas Neue', Impact, sans-serif",
   mystery: "'Cormorant Garamond', Georgia, serif",
-  fantasy: "'Cinzel', Georgia, serif"
+  fantasy: "'Cinzel', Georgia, serif",
+  anime: "'Bowlby One', 'Arial Black', sans-serif",
+  foreign: "'Oswald', 'Arial Narrow', sans-serif"
 };
 
 {

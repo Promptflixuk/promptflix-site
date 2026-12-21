@@ -10,153 +10,692 @@
   "genres": {
     "horror": {
       "promise": "Fear. A threat the hero can't easily escape.",
-      "roles": ["protagonist", "antagonist (monster, killer, ghost or force)", "optional: first victim, sceptic"],
+      "roles": [
+        "protagonist",
+        "antagonist (monster, killer, ghost or force)",
+        "optional: first victim, sceptic"
+      ],
       "beats": [
-        {"at": 0.00, "name": "Cold open", "goal": "A short scare or unsettling image to hook the viewer."},
-        {"at": 0.10, "name": "Normal world", "goal": "Meet the hero; small signs something is wrong."},
-        {"at": 0.20, "name": "First scare", "goal": "The threat shows itself; the hero can't ignore it."},
-        {"at": 0.35, "name": "Trapped", "goal": "The hero realises they can't simply leave."},
-        {"at": 0.50, "name": "Rising dread", "goal": "Scares get bigger and closer; attempts to escape or understand fail."},
-        {"at": 0.75, "name": "Showdown", "goal": "Hero faces the threat head on."},
-        {"at": 0.92, "name": "Final twist", "goal": "One last shock: the threat isn't gone, or wasn't what we thought."}
+        {
+          "at": 0.0,
+          "name": "Cold open",
+          "goal": "A short scare or unsettling image to hook the viewer."
+        },
+        {
+          "at": 0.1,
+          "name": "Normal world",
+          "goal": "Meet the hero; small signs something is wrong."
+        },
+        {
+          "at": 0.2,
+          "name": "First scare",
+          "goal": "The threat shows itself; the hero can't ignore it."
+        },
+        {
+          "at": 0.35,
+          "name": "Trapped",
+          "goal": "The hero realises they can't simply leave."
+        },
+        {
+          "at": 0.5,
+          "name": "Rising dread",
+          "goal": "Scares get bigger and closer; attempts to escape or understand fail."
+        },
+        {
+          "at": 0.75,
+          "name": "Showdown",
+          "goal": "Hero faces the threat head on."
+        },
+        {
+          "at": 0.92,
+          "name": "Final twist",
+          "goal": "One last shock: the threat isn't gone, or wasn't what we thought."
+        }
       ],
       "pacing": "A scare roughly every 10% of the runtime. Slow down and sharpen sounds just before each one. Mix jump scares with slow-burn dread.",
       "look_and_sound": "Low light, tight framing, long quiet stretches, sudden sound.",
-      "subgenres": ["haunting", "slasher", "creature", "possession", "folk horror", "psychological"],
-      "ask_viewer": ["setting", "what the threat is", "how scary (1-5)", "gore level (none/some/lots)", "ending: hero survives or not"]
+      "subgenres": [
+        "haunting",
+        "slasher",
+        "creature",
+        "possession",
+        "folk horror",
+        "psychological"
+      ],
+      "ask_viewer": [
+        "setting",
+        "what the threat is",
+        "how scary (1-5)",
+        "gore level (none/some/lots)",
+        "ending: hero survives or not"
+      ]
     },
     "thriller": {
       "promise": "Tension. A ticking clock and a hero in over their head.",
-      "roles": ["protagonist", "antagonist (person or organisation)", "optional: ally who may betray"],
+      "roles": [
+        "protagonist",
+        "antagonist (person or organisation)",
+        "optional: ally who may betray"
+      ],
       "beats": [
-        {"at": 0.00, "name": "Hook", "goal": "Show the danger or the secret straight away."},
-        {"at": 0.12, "name": "Pulled in", "goal": "An ordinary hero gets caught up in it."},
-        {"at": 0.30, "name": "Clock starts", "goal": "A deadline or chase begins."},
-        {"at": 0.50, "name": "Reversal", "goal": "A twist: an ally lies or the plan was a trap."},
-        {"at": 0.75, "name": "Lowest point", "goal": "Hero cornered, all seems lost."},
-        {"at": 0.88, "name": "Climax", "goal": "Hero outsmarts the antagonist at the last second."},
-        {"at": 0.97, "name": "Aftermath", "goal": "Quick release of tension; maybe a sting."}
+        {
+          "at": 0.0,
+          "name": "Hook",
+          "goal": "Show the danger or the secret straight away."
+        },
+        {
+          "at": 0.12,
+          "name": "Pulled in",
+          "goal": "An ordinary hero gets caught up in it."
+        },
+        {
+          "at": 0.3,
+          "name": "Clock starts",
+          "goal": "A deadline or chase begins."
+        },
+        {
+          "at": 0.5,
+          "name": "Reversal",
+          "goal": "A twist: an ally lies or the plan was a trap."
+        },
+        {
+          "at": 0.75,
+          "name": "Lowest point",
+          "goal": "Hero cornered, all seems lost."
+        },
+        {
+          "at": 0.88,
+          "name": "Climax",
+          "goal": "Hero outsmarts the antagonist at the last second."
+        },
+        {
+          "at": 0.97,
+          "name": "Aftermath",
+          "goal": "Quick release of tension; maybe a sting."
+        }
       ],
       "pacing": "Keep raising the stakes; information is the weapon.",
       "look_and_sound": "Close-ups, quick cutting in chases, pulsing score.",
-      "subgenres": ["chase", "heist", "conspiracy", "psychological", "crime"],
-      "ask_viewer": ["setting", "what's at stake", "who the hero is", "twist level (1-5)"]
+      "subgenres": [
+        "chase",
+        "heist",
+        "conspiracy",
+        "psychological",
+        "crime"
+      ],
+      "ask_viewer": [
+        "setting",
+        "what's at stake",
+        "who the hero is",
+        "twist level (1-5)"
+      ]
     },
     "comedy": {
       "promise": "Laughs. A funny person in a situation that keeps getting worse.",
-      "roles": ["protagonist (with a clear flaw)", "foil or rival", "optional: sidekick"],
+      "roles": [
+        "protagonist (with a clear flaw)",
+        "foil or rival",
+        "optional: sidekick"
+      ],
       "beats": [
-        {"at": 0.00, "name": "Funny intro", "goal": "Show the hero's flaw in a joke."},
-        {"at": 0.15, "name": "The problem", "goal": "A simple want that goes wrong."},
-        {"at": 0.30, "name": "Bad plan", "goal": "The hero's fix makes it worse."},
-        {"at": 0.50, "name": "Escalation", "goal": "Each attempt snowballs; set up running jokes."},
-        {"at": 0.75, "name": "Total disaster", "goal": "Everything collapses at the worst moment."},
-        {"at": 0.88, "name": "Pay-off", "goal": "Set-ups pay off; the hero wins by accident or by changing."},
-        {"at": 0.97, "name": "Tag", "goal": "One last callback joke."}
+        {
+          "at": 0.0,
+          "name": "Funny intro",
+          "goal": "Show the hero's flaw in a joke."
+        },
+        {
+          "at": 0.15,
+          "name": "The problem",
+          "goal": "A simple want that goes wrong."
+        },
+        {
+          "at": 0.3,
+          "name": "Bad plan",
+          "goal": "The hero's fix makes it worse."
+        },
+        {
+          "at": 0.5,
+          "name": "Escalation",
+          "goal": "Each attempt snowballs; set up running jokes."
+        },
+        {
+          "at": 0.75,
+          "name": "Total disaster",
+          "goal": "Everything collapses at the worst moment."
+        },
+        {
+          "at": 0.88,
+          "name": "Pay-off",
+          "goal": "Set-ups pay off; the hero wins by accident or by changing."
+        },
+        {
+          "at": 0.97,
+          "name": "Tag",
+          "goal": "One last callback joke."
+        }
       ],
       "pacing": "Set up, then pay off. Rule of three. Fast exchanges, cut before the joke goes stale.",
       "look_and_sound": "Bright light, wider shots so physical gags read, timing in the edit.",
-      "subgenres": ["slapstick", "romcom", "dark comedy", "parody", "deadpan"],
-      "ask_viewer": ["setting", "type of humour", "family friendly or adult"]
+      "subgenres": [
+        "slapstick",
+        "romcom",
+        "dark comedy",
+        "parody",
+        "deadpan"
+      ],
+      "ask_viewer": [
+        "setting",
+        "type of humour",
+        "family friendly or adult"
+      ]
     },
     "romance": {
       "promise": "Love. Two people who belong together but something keeps them apart.",
-      "roles": ["lead A", "lead B", "obstacle (person, rule or fear)"],
+      "roles": [
+        "lead A",
+        "lead B",
+        "obstacle (person, rule or fear)"
+      ],
       "beats": [
-        {"at": 0.00, "name": "Alone", "goal": "Show what lead A is missing."},
-        {"at": 0.12, "name": "Meet", "goal": "The meet-cute; sparks, maybe friction."},
-        {"at": 0.35, "name": "Falling", "goal": "Moments that pull them together."},
-        {"at": 0.55, "name": "Almost", "goal": "A near kiss or confession, interrupted."},
-        {"at": 0.70, "name": "Break-up", "goal": "The obstacle wins; they part."},
-        {"at": 0.85, "name": "Grand gesture", "goal": "One risks everything to say how they feel."},
-        {"at": 0.96, "name": "Together", "goal": "They choose each other (or a bittersweet parting)."}
+        {
+          "at": 0.0,
+          "name": "Alone",
+          "goal": "Show what lead A is missing."
+        },
+        {
+          "at": 0.12,
+          "name": "Meet",
+          "goal": "The meet-cute; sparks, maybe friction."
+        },
+        {
+          "at": 0.35,
+          "name": "Falling",
+          "goal": "Moments that pull them together."
+        },
+        {
+          "at": 0.55,
+          "name": "Almost",
+          "goal": "A near kiss or confession, interrupted."
+        },
+        {
+          "at": 0.7,
+          "name": "Break-up",
+          "goal": "The obstacle wins; they part."
+        },
+        {
+          "at": 0.85,
+          "name": "Grand gesture",
+          "goal": "One risks everything to say how they feel."
+        },
+        {
+          "at": 0.96,
+          "name": "Together",
+          "goal": "They choose each other (or a bittersweet parting)."
+        }
       ],
       "pacing": "Slow, lingering moments between them; quicker when apart.",
       "look_and_sound": "Warm light, two-shots, music carries emotion.",
-      "subgenres": ["romcom", "period", "second chance", "forbidden love"],
-      "ask_viewer": ["setting", "the obstacle", "ending: happy or bittersweet"]
+      "subgenres": [
+        "romcom",
+        "period",
+        "second chance",
+        "forbidden love"
+      ],
+      "ask_viewer": [
+        "setting",
+        "the obstacle",
+        "ending: happy or bittersweet"
+      ]
     },
     "scifi": {
       "promise": "Wonder. One big 'what if' about technology or the future.",
-      "roles": ["protagonist", "the big idea (machine, alien, discovery)", "optional: antagonist"],
+      "roles": [
+        "protagonist",
+        "the big idea (machine, alien, discovery)",
+        "optional: antagonist"
+      ],
       "beats": [
-        {"at": 0.00, "name": "The world", "goal": "Show the future or strange world in one image."},
-        {"at": 0.12, "name": "The what-if", "goal": "The big idea enters the hero's life."},
-        {"at": 0.30, "name": "Exploring", "goal": "The hero learns the rules and the wonder."},
-        {"at": 0.50, "name": "The cost", "goal": "The idea's dark side appears."},
-        {"at": 0.75, "name": "Crisis", "goal": "Hero must choose: human values or the idea."},
-        {"at": 0.90, "name": "Resolution", "goal": "The choice and its result."},
-        {"at": 0.97, "name": "Final image", "goal": "A last thought-provoking reveal."}
+        {
+          "at": 0.0,
+          "name": "The world",
+          "goal": "Show the future or strange world in one image."
+        },
+        {
+          "at": 0.12,
+          "name": "The what-if",
+          "goal": "The big idea enters the hero's life."
+        },
+        {
+          "at": 0.3,
+          "name": "Exploring",
+          "goal": "The hero learns the rules and the wonder."
+        },
+        {
+          "at": 0.5,
+          "name": "The cost",
+          "goal": "The idea's dark side appears."
+        },
+        {
+          "at": 0.75,
+          "name": "Crisis",
+          "goal": "Hero must choose: human values or the idea."
+        },
+        {
+          "at": 0.9,
+          "name": "Resolution",
+          "goal": "The choice and its result."
+        },
+        {
+          "at": 0.97,
+          "name": "Final image",
+          "goal": "A last thought-provoking reveal."
+        }
       ],
       "pacing": "Explain the rules quickly through action, not lectures.",
       "look_and_sound": "Strong designed world, clean lines or grit, synth or orchestral score.",
-      "subgenres": ["space", "AI and robots", "time travel", "dystopia", "first contact"],
-      "ask_viewer": ["setting/era", "the big idea", "hopeful or bleak"]
+      "subgenres": [
+        "space",
+        "AI and robots",
+        "time travel",
+        "dystopia",
+        "first contact"
+      ],
+      "ask_viewer": [
+        "setting/era",
+        "the big idea",
+        "hopeful or bleak"
+      ]
     },
     "drama": {
       "promise": "Feeling. A real person facing a hard choice.",
-      "roles": ["protagonist", "the person or pressure they're up against"],
+      "roles": [
+        "protagonist",
+        "the person or pressure they're up against"
+      ],
       "beats": [
-        {"at": 0.00, "name": "Status quo", "goal": "Show the hero's life and wound."},
-        {"at": 0.15, "name": "Disruption", "goal": "An event forces change."},
-        {"at": 0.40, "name": "Struggle", "goal": "The hero resists, relationships strain."},
-        {"at": 0.65, "name": "Breaking point", "goal": "A confrontation lays everything bare."},
-        {"at": 0.85, "name": "Choice", "goal": "The hero makes the hard choice."},
-        {"at": 0.96, "name": "New normal", "goal": "Show how they've changed."}
+        {
+          "at": 0.0,
+          "name": "Status quo",
+          "goal": "Show the hero's life and wound."
+        },
+        {
+          "at": 0.15,
+          "name": "Disruption",
+          "goal": "An event forces change."
+        },
+        {
+          "at": 0.4,
+          "name": "Struggle",
+          "goal": "The hero resists, relationships strain."
+        },
+        {
+          "at": 0.65,
+          "name": "Breaking point",
+          "goal": "A confrontation lays everything bare."
+        },
+        {
+          "at": 0.85,
+          "name": "Choice",
+          "goal": "The hero makes the hard choice."
+        },
+        {
+          "at": 0.96,
+          "name": "New normal",
+          "goal": "Show how they've changed."
+        }
       ],
       "pacing": "Room to breathe; let silences land.",
       "look_and_sound": "Natural light, close on faces, sparse music.",
-      "subgenres": ["family", "coming of age", "sports", "true-life style"],
-      "ask_viewer": ["setting", "the hard choice", "uplifting or sad"]
+      "subgenres": [
+        "family",
+        "coming of age",
+        "sports",
+        "true-life style"
+      ],
+      "ask_viewer": [
+        "setting",
+        "the hard choice",
+        "uplifting or sad"
+      ]
     },
     "action": {
       "promise": "Thrills. Big set pieces and a hero who acts.",
-      "roles": ["protagonist", "villain", "optional: person to protect"],
+      "roles": [
+        "protagonist",
+        "villain",
+        "optional: person to protect"
+      ],
       "beats": [
-        {"at": 0.00, "name": "Opening set piece", "goal": "Show what the hero can do."},
-        {"at": 0.15, "name": "The mission", "goal": "Villain makes a move; hero is drawn in."},
-        {"at": 0.35, "name": "First clash", "goal": "Hero takes on the villain and loses or barely wins."},
-        {"at": 0.55, "name": "Raising stakes", "goal": "Villain takes something personal."},
-        {"at": 0.78, "name": "Final battle", "goal": "Biggest set piece; hero uses everything learned."},
-        {"at": 0.95, "name": "Victory", "goal": "Quick wrap-up, maybe a one-liner."}
+        {
+          "at": 0.0,
+          "name": "Opening set piece",
+          "goal": "Show what the hero can do."
+        },
+        {
+          "at": 0.15,
+          "name": "The mission",
+          "goal": "Villain makes a move; hero is drawn in."
+        },
+        {
+          "at": 0.35,
+          "name": "First clash",
+          "goal": "Hero takes on the villain and loses or barely wins."
+        },
+        {
+          "at": 0.55,
+          "name": "Raising stakes",
+          "goal": "Villain takes something personal."
+        },
+        {
+          "at": 0.78,
+          "name": "Final battle",
+          "goal": "Biggest set piece; hero uses everything learned."
+        },
+        {
+          "at": 0.95,
+          "name": "Victory",
+          "goal": "Quick wrap-up, maybe a one-liner."
+        }
       ],
       "pacing": "Set pieces spaced through the film, each bigger than the last.",
       "look_and_sound": "Clear geography in fights, dynamic camera, big score.",
-      "subgenres": ["martial arts", "spy", "disaster", "superhero"],
-      "ask_viewer": ["setting", "type of action", "violence level"]
+      "subgenres": [
+        "martial arts",
+        "spy",
+        "disaster",
+        "superhero"
+      ],
+      "ask_viewer": [
+        "setting",
+        "type of action",
+        "violence level"
+      ]
     },
     "mystery": {
       "promise": "Puzzle. A question the viewer tries to solve with the hero.",
-      "roles": ["detective (pro or amateur)", "culprit", "suspects"],
+      "roles": [
+        "detective (pro or amateur)",
+        "culprit",
+        "suspects"
+      ],
       "beats": [
-        {"at": 0.00, "name": "The crime", "goal": "Show the mystery: a body, theft or disappearance."},
-        {"at": 0.15, "name": "The case", "goal": "The detective takes it on."},
-        {"at": 0.35, "name": "Clues and suspects", "goal": "Plant real clues and red herrings."},
-        {"at": 0.60, "name": "False answer", "goal": "The obvious suspect turns out wrong."},
-        {"at": 0.85, "name": "The reveal", "goal": "Detective explains; the clues click."},
-        {"at": 0.96, "name": "Justice", "goal": "Culprit caught, or a twist."}
+        {
+          "at": 0.0,
+          "name": "The crime",
+          "goal": "Show the mystery: a body, theft or disappearance."
+        },
+        {
+          "at": 0.15,
+          "name": "The case",
+          "goal": "The detective takes it on."
+        },
+        {
+          "at": 0.35,
+          "name": "Clues and suspects",
+          "goal": "Plant real clues and red herrings."
+        },
+        {
+          "at": 0.6,
+          "name": "False answer",
+          "goal": "The obvious suspect turns out wrong."
+        },
+        {
+          "at": 0.85,
+          "name": "The reveal",
+          "goal": "Detective explains; the clues click."
+        },
+        {
+          "at": 0.96,
+          "name": "Justice",
+          "goal": "Culprit caught, or a twist."
+        }
       ],
       "pacing": "Play fair: every clue the detective uses must be shown first.",
       "look_and_sound": "Inserts on clues, moody locations.",
-      "subgenres": ["whodunit", "noir", "cosy", "police procedural"],
-      "ask_viewer": ["setting", "type of crime", "cosy or dark"]
+      "subgenres": [
+        "whodunit",
+        "noir",
+        "cosy",
+        "police procedural"
+      ],
+      "ask_viewer": [
+        "setting",
+        "type of crime",
+        "cosy or dark"
+      ]
     },
     "fantasy": {
       "promise": "Magic. An ordinary hero on a quest in a world with its own rules.",
-      "roles": ["hero", "mentor", "dark force"],
+      "roles": [
+        "hero",
+        "mentor",
+        "dark force"
+      ],
       "beats": [
-        {"at": 0.00, "name": "Ordinary world", "goal": "Hero before the adventure."},
-        {"at": 0.12, "name": "Call", "goal": "Magic or a quest arrives."},
-        {"at": 0.25, "name": "Crossing over", "goal": "Hero enters the magical world."},
-        {"at": 0.50, "name": "Trials", "goal": "Tests, allies, a key object or power."},
-        {"at": 0.75, "name": "Darkest hour", "goal": "Hero loses mentor, power or hope."},
-        {"at": 0.88, "name": "Final battle", "goal": "Hero wins with what they learned."},
-        {"at": 0.97, "name": "Return", "goal": "Home again, changed."}
+        {
+          "at": 0.0,
+          "name": "Ordinary world",
+          "goal": "Hero before the adventure."
+        },
+        {
+          "at": 0.12,
+          "name": "Call",
+          "goal": "Magic or a quest arrives."
+        },
+        {
+          "at": 0.25,
+          "name": "Crossing over",
+          "goal": "Hero enters the magical world."
+        },
+        {
+          "at": 0.5,
+          "name": "Trials",
+          "goal": "Tests, allies, a key object or power."
+        },
+        {
+          "at": 0.75,
+          "name": "Darkest hour",
+          "goal": "Hero loses mentor, power or hope."
+        },
+        {
+          "at": 0.88,
+          "name": "Final battle",
+          "goal": "Hero wins with what they learned."
+        },
+        {
+          "at": 0.97,
+          "name": "Return",
+          "goal": "Home again, changed."
+        }
       ],
       "pacing": "Hero's journey shape; let the world feel big.",
       "look_and_sound": "Rich colour, wide landscapes, orchestral score.",
-      "subgenres": ["epic", "fairy tale", "urban fantasy", "sword and sorcery"],
-      "ask_viewer": ["kind of magic", "the quest", "age rating"]
+      "subgenres": [
+        "epic",
+        "fairy tale",
+        "urban fantasy",
+        "sword and sorcery"
+      ],
+      "ask_viewer": [
+        "kind of magic",
+        "the quest",
+        "age rating"
+      ]
+    },
+    "anime": {
+      "promise": "A hand-drawn Japanese-style animated film: big feelings, bold action and a world drawn with love, where a determined hero grows through friendship, rivalry and sacrifice.",
+      "roles": [
+        "hero",
+        "rival or friend",
+        "the force they must overcome"
+      ],
+      "beats": [
+        {
+          "at": 0.0,
+          "name": "Everyday world",
+          "goal": "The hero's ordinary life, their dream and what they lack.",
+          "spine": [
+            "opening_image",
+            "setup"
+          ]
+        },
+        {
+          "at": 0.12,
+          "name": "The spark",
+          "goal": "Something extraordinary arrives: a power, a stranger, a door to another world.",
+          "spine": [
+            "catalyst",
+            "debate"
+          ]
+        },
+        {
+          "at": 0.28,
+          "name": "New world",
+          "goal": "The hero steps in, meets a friend or rival, learns the rules.",
+          "spine": [
+            "break_into_two"
+          ]
+        },
+        {
+          "at": 0.5,
+          "name": "Rising stakes",
+          "goal": "Training, a first victory, then the true enemy shows itself.",
+          "spine": [
+            "midpoint"
+          ]
+        },
+        {
+          "at": 0.72,
+          "name": "Breaking point",
+          "goal": "Defeat or loss; the hero must find a new strength inside.",
+          "spine": [
+            "all_is_lost"
+          ]
+        },
+        {
+          "at": 0.86,
+          "name": "Final stand",
+          "goal": "An all-out climax where friendship and resolve win the day.",
+          "spine": [
+            "crisis",
+            "finale"
+          ]
+        },
+        {
+          "at": 0.97,
+          "name": "Afterglow",
+          "goal": "A quiet, beautiful last image of what changed.",
+          "spine": [
+            "final_image"
+          ]
+        }
+      ],
+      "pacing": "Quiet, beautiful moments then explosive bursts; let big emotions land in close-up.",
+      "look_and_sound": "Hand-drawn 2D anime: clean line art, cel shading, painted backgrounds, dramatic skies and light; expressive faces; a soaring score at the big moments.",
+      "subgenres": [
+        "mecha",
+        "magical girl",
+        "isekai",
+        "spirit world",
+        "battle",
+        "slice of life",
+        "samurai",
+        "cyberpunk",
+        "school romance"
+      ],
+      "ask_viewer": [
+        "setting",
+        "the hero's dream",
+        "action or gentle",
+        "age rating"
+      ],
+      "key_beats": [
+        "The spark",
+        "Breaking point",
+        "Final stand"
+      ]
+    },
+    "foreign": {
+      "promise": "A gripping story told in the viewer's chosen language, rooted in the places and culture where it is spoken.",
+      "roles": [
+        "protagonist",
+        "the person or pressure they're up against"
+      ],
+      "beats": [
+        {
+          "at": 0.0,
+          "name": "Status quo",
+          "goal": "Show the hero's life and wound.",
+          "spine": [
+            "opening_image",
+            "setup"
+          ]
+        },
+        {
+          "at": 0.15,
+          "name": "Disruption",
+          "goal": "An event forces change.",
+          "spine": [
+            "catalyst"
+          ]
+        },
+        {
+          "at": 0.4,
+          "name": "Struggle",
+          "goal": "The hero resists, relationships strain.",
+          "spine": [
+            "debate",
+            "break_into_two",
+            "midpoint"
+          ]
+        },
+        {
+          "at": 0.65,
+          "name": "Breaking point",
+          "goal": "A confrontation lays everything bare.",
+          "spine": [
+            "all_is_lost"
+          ]
+        },
+        {
+          "at": 0.85,
+          "name": "Choice",
+          "goal": "The hero makes the hard choice.",
+          "spine": [
+            "crisis",
+            "finale"
+          ]
+        },
+        {
+          "at": 0.96,
+          "name": "New normal",
+          "goal": "Show how they've changed.",
+          "spine": [
+            "final_image"
+          ]
+        }
+      ],
+      "pacing": "Room to breathe; let silences land.",
+      "look_and_sound": "Real locations where the language is spoken, natural light, close on faces; score that draws on the local music tradition.",
+      "subgenres": [
+        "drama",
+        "thriller",
+        "romance",
+        "comedy",
+        "mystery",
+        "family"
+      ],
+      "ask_viewer": [
+        "language",
+        "setting",
+        "the hard choice",
+        "uplifting or sad"
+      ],
+      "key_beats": [
+        "Disruption",
+        "Breaking point",
+        "Choice"
+      ]
     }
   }
 }
