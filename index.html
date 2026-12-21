@@ -49,6 +49,7 @@ h1{font-size:clamp(44px,7vw,72px)}
 .askbox{display:flex;flex-direction:column;gap:6px;background:#000000b8;border:1px solid #ffffff4d;border-radius:4px;padding:4px}
 .askbox textarea{width:100%;min-height:76px;max-height:40vh;resize:none;border:0;background:none;color:var(--ink);font:16px/1.45 Inter,sans-serif;outline:none;padding:10px 10px 4px}
 .askbox textarea::placeholder{color:#8c8c8c}
+.facebox{display:flex;gap:12px;align-items:flex-start;margin:10px 2px 0}.facebox img{width:72px;height:72px;object-fit:cover;border-radius:50%;border:2px solid var(--pink);flex:none}.facebox>div{flex:1}#faceName{display:block;width:100%;box-sizing:border-box;padding:10px 12px;font:16px Inter,sans-serif;color:#fff;background:#0009;border:1px solid #ffffff40;border-radius:4px}.consent{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#ddd;margin:4px 0}.consent input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--pink)}
 .upl{margin:10px 2px 0;font-size:15px;color:#ddd}.upl label{cursor:pointer;font-weight:600;color:#fff}.upl span{color:var(--dim);font-size:14px}
 #uplMsg{margin:4px 2px 0}
 .askbox .langbox{display:block;flex:none;min-height:0;width:100%;box-sizing:border-box;margin:0 0 6px;padding:11px 12px;font:16px Inter,sans-serif;color:#fff;background:#0009;border:1px solid #ffffff40;border-radius:4px}
@@ -224,6 +225,13 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
    <div class="askrow"><select id="genre" aria-label="Genre"></select><button type="submit">Make my film</button></div>
   </form>
   <p class="upl"><label for="scriptFile">Got a script? <u>Upload it</u></label> <span>PDF, Word or text</span><input type="file" id="scriptFile" accept=".pdf,.docx,.txt,.fountain,.fdx,.md,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></p>
+  <p class="upl"><label for="faceFile">Star in it yourself: <u>Add your photo</u></label> <span>a clear photo of your face</span><input type="file" id="faceFile" accept="image/jpeg,image/png,image/webp" hidden></p>
+  <div class="facebox" id="faceBox" hidden>
+   <img id="faceImg" alt="Your photo">
+   <div><input id="faceName" class="langbox" maxlength="40" autocomplete="given-name" placeholder="Your name in the film" aria-label="Your name in the film">
+   <label class="consent"><input type="checkbox" id="faceOk"> This photo is of me, and I'm 18 or over.</label>
+   <button type="button" class="ownlink" id="faceDel">Remove photo</button></div>
+  </div>
   <p class="status" id="uplMsg" aria-live="polite"></p>
  </div>
 </section>
@@ -394,6 +402,7 @@ const faq=[
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
  ['Can I have my film in another language?','Yes. Pick Foreign language and type any language you like. The characters speak it, and English subtitles are added so anyone can follow. Widely spoken languages sound the most natural.'],
  ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are £2.99 a film (and will be included with 30-minute films when they arrive). Downloaded films carry a small PromptFlix logo in the corner.'],
+ ['Can I be in my own film?','Yes. Tap “Add your photo”, choose a clear photo of your face and tell us your name in the film. You become the main character. It must be a photo of you, and you must be 18 or over. Please don’t upload anyone else’s photo. We use your photo only to make your film.'],
  ['How much will it cost?','A 1-minute film is £11.99, a 3-minute film is £24.99 and a 10-minute film is £74.99. 30-minute films (£150) are coming soon. Want to change a scene? Reshoots are £4.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
@@ -465,7 +474,7 @@ const makePreview=async f=>{
  $('progText').textContent='Writing your story… this takes about 20 seconds';
  $('progBar').style.transition='width 20s linear';requestAnimationFrame(()=>$('progBar').style.width='90%');
  try{
-  const r=await fetch(API+'/previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:f[2],genre:f[1],minutes,...(f[9]?{language:f[9]}:{})})});
+  const r=await fetch(API+'/previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:f[2],genre:f[1],minutes,...(f[9]?{language:f[9]}:{}),...faceBody()})});
   const pv=await r.json();if(!r.ok)throw new Error(pv.detail||'error');
   if(current!==f)return;
   preview=pv;$('progBar').style.transition='width .3s';$('progBar').style.width='100%';
@@ -559,7 +568,16 @@ $('closeSheet').addEventListener('click',close);
 $('sheetMake').addEventListener('click',makeFilm);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close();});
-$('ask').addEventListener('submit',e=>{e.preventDefault();const p=$('prompt').value.trim()||$('prompt').placeholder.replace(/…$/,'');const g=$('genre').value==='auto'?guessGenre(p):$('genre').value;
+let face=null;
+$('faceFile').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+ if(file.size>15e6){$('uplMsg').textContent='Please choose a photo under 15 MB.';return;}
+ const img=new Image();img.onload=()=>{const k=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+  face=c.toDataURL('image/jpeg',0.85);$('faceImg').src=face;$('faceBox').hidden=false;$('uplMsg').textContent='';};
+ img.onerror=()=>{$('uplMsg').textContent="That photo couldn't be read. Please try another.";};img.src=URL.createObjectURL(file);});
+$('faceDel').onclick=()=>{face=null;$('faceBox').hidden=true;$('faceOk').checked=false;$('faceImg').removeAttribute('src');};
+const faceBody=()=>face&&$('faceOk').checked?{face,face_name:$('faceName').value.trim()||'Me',face_consent:true}:{};
+$('ask').addEventListener('submit',e=>{e.preventDefault();if(face&&!$('faceOk').checked){$('uplMsg').textContent="Please tick to confirm the photo is of you and you're 18 or over.";$('faceOk').focus();return;}const p=$('prompt').value.trim()||$('prompt').placeholder.replace(/…$/,'');const g=$('genre').value==='auto'?guessGenre(p):$('genre').value;
  const lg=g==='foreign'?$('lang').value.trim():'';if(g==='foreign'&&!lg){$('lang').focus();return;}
  openFilm(['Your film',g,p,'','','','','',g==='horror'||g==='foreign'?'hero':posterSlug(FILMS[g][0][0]),lg],!API);});
 const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
