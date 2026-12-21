@@ -119,7 +119,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .beats .n{font-size:22px;color:var(--dim);text-align:center}
 .beats b{display:block;margin-bottom:3px}.beats .d{color:#d2d2d2;font-size:15px}.beats .t{color:var(--dim);font-size:14px;white-space:nowrap}
 .note{font-size:14px;color:var(--dim);margin:18px 0 0}
-.len{display:flex;gap:8px;margin:12px 0 4px}
+.len{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
 .len button{flex:1;min-height:52px;border:1px solid #ffffff40;border-radius:4px;background:#1f1f22;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .len button b{display:block;font-size:17px}
 .len button.soon{opacity:.5;cursor:default}
@@ -216,7 +216,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
    <div class="meta" id="sheetMeta"></div>
    <p class="syn" id="sheetPremise"></p>
    <p class="note" id="tropeMsg" hidden style="margin:0 0 14px"></p>
-   <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="3" aria-pressed="true"><b>3 minutes</b>£11.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 minutes</b>£39.99</button><button type="button" data-m="30" aria-pressed="false" disabled class="soon"><b>30 minutes</b>Coming soon</button></div>
+   <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="1" aria-pressed="false"><b>1 min</b>£11.99</button><button type="button" data-m="3" aria-pressed="true"><b>3 min</b>£14.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 min</b>£49.99</button><button type="button" data-m="30" aria-pressed="false" disabled class="soon"><b>30 min</b>Soon</button></div>
    <div id="planArea" hidden>
     <p class="logl" id="sheetLog" hidden></p>
     <p class="note" id="contentNote" hidden style="margin-top:8px"></p>
@@ -317,11 +317,11 @@ $('genre').addEventListener('change',()=>{if($('genre').value!=='auto')show($('g
 
 const faq=[
  ['What is PromptFlix?','You describe a film you’d like to watch, and PromptFlix writes it, films it with AI and adds voices and music. You get a short film made just for you.'],
- ['How long are the films?','Pick a 3-minute or a 10-minute film. Longer films will follow as the technology improves.'],
+ ['How long are the films?','Pick a 1-minute, 3-minute or 10-minute film. 30-minute films are coming soon.'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery and fantasy. Each follows the shape that genre is known for.'],
  ['Can I keep my films?','Yes. Every film you make stays in My films, so you can watch it again whenever you like. To keep a copy and share it, on YouTube, TikTok or anywhere else, download it: downloads are £2.99 a film (and will be included with 30-minute films when they arrive). Downloaded films carry a small PromptFlix logo in the corner.'],
- ['How much will it cost?','A 3-minute film is £11.99 and a 10-minute film is £39.99. 30-minute films (£150) are coming soon. Want to change a scene? Reshoots are £4.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
+ ['How much will it cost?','A 1-minute film is £11.99, a 3-minute film is £14.99 and a 10-minute film is £49.99. 30-minute films (£150) are coming soon. Want to change a scene? Reshoots are £4.49 per minute changed, up to 5 minutes per order. A reshoot remakes part of your film; it doesn’t make it longer. You see the price before you pay, and there’s no subscription.'],
  ['When can I use it?','We’re building it now. Join the waitlist below and we’ll email you when you can make your first film.']
 ];
 $('faqList').innerHTML=faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
@@ -332,7 +332,7 @@ const fallback=[{at:0,name:'Opening',goal:'Meet the hero.'},{at:.25,name:'Proble
 const mins=x=>{const m=Math.floor(x),s=Math.round((x-m)*60);return m+':'+String(s).padStart(2,'0');};
 let timers=[],lastFocus=null,current=null;
 const API=(document.querySelector('meta[name=promptflix-api]')?.content||'').replace(/\/$/,'');
-const PRICE={3:'£11.99',10:'£39.99',30:'£150'};
+const PRICE={1:'£11.99',3:'£14.99',10:'£49.99',30:'£150'};
 let minutes=3,preview=null;
 let pvRows=null;
 const payText=()=>{if(!preview)return;
