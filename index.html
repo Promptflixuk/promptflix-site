@@ -124,6 +124,15 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .beats .n{font-size:22px;color:var(--dim);text-align:center}
 .beats b{display:block;margin-bottom:3px}.beats .d{color:#d2d2d2;font-size:15px}.beats .t{color:var(--dim);font-size:14px;white-space:nowrap}
 .note{font-size:14px;color:var(--dim);margin:18px 0 0}
+.cast{margin:10px 0 4px;border:1px solid #ffffff26;border-radius:6px;padding:0 12px}
+.cast summary{cursor:pointer;padding:11px 0;font:600 15px Inter,sans-serif;color:var(--ink);list-style:none}
+.cast summary::-webkit-details-marker{display:none}
+.cast summary:before{content:"+ ";color:var(--pink)}.cast[open] summary:before{content:"− "}
+.cast summary small{font-weight:400;color:#ffffffa0;margin-left:6px}
+.crow{display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:6px;margin:0 0 8px}
+.crow input,.crow select{min-height:42px;border:1px solid #ffffff40;border-radius:4px;background:#1f1f22;color:var(--ink);font:400 14px Inter,sans-serif;padding:0 9px;min-width:0}
+.cast .chint{font-size:13px;color:#ffffffa0;margin:0 0 10px}
+@media(max-width:560px){.crow{grid-template-columns:1fr 1fr}.crow input.cdesc{grid-column:1/-1;grid-row:2}}
 .len{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}
 @media(max-width:420px){.len button{font-size:13px}.len button b{font-size:15px}}
 .len button{flex:1;min-height:52px;border:1px solid #ffffff40;border-radius:4px;background:#1f1f22;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
@@ -366,6 +375,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
    <p class="syn" id="sheetPremise"></p>
    <p class="note" id="tropeMsg" hidden style="margin:0 0 14px"></p>
    <div class="len" id="lenPick" role="group" aria-label="Film length"><button type="button" data-m="0.5" aria-pressed="false"><b>30 sec</b>£5.99</button><button type="button" data-m="1" aria-pressed="false"><b>1 min</b>£11.99</button><button type="button" data-m="3" aria-pressed="true"><b>3 min</b>£29.99</button><button type="button" data-m="10" aria-pressed="false"><b>10 min</b>£94.99</button><button type="button" data-m="30" aria-pressed="false" disabled class="soon" aria-label="30 minutes, coming soon"><span class="tag">Coming soon</span><b>30 min</b></button></div>
+   <details class="cast" id="castBox"><summary>Cast your film <small>optional</small></summary><p class="chint">Name up to 3 main characters and pick how they sound. Leave it blank and we'll cast it for you.</p><div class="crow"><input class="cname" maxlength="30" placeholder="Name" aria-label="Character 1 name"><input class="cdesc" maxlength="120" placeholder="Who they are, e.g. late 30s nurse, tired but brave" aria-label="Character 1 description"><select class="cvoice" aria-label="Character 1 voice"><option value="">Any voice</option><option value="British, warm">British, warm</option><option value="Northern English">Northern English</option><option value="London">London</option><option value="Scottish">Scottish</option><option value="Welsh">Welsh</option><option value="Irish">Irish</option><option value="American">American</option><option value="Australian">Australian</option><option value="South Asian">South Asian</option><option value="Caribbean">Caribbean</option><option value="West African">West African</option><option value="Older, gravelly">Older, gravelly</option><option value="Young, bright">Young, bright</option><option value="Deep and calm">Deep and calm</option><option value="Soft and quiet">Soft and quiet</option></select></div><div class="crow"><input class="cname" maxlength="30" placeholder="Name" aria-label="Character 2 name"><input class="cdesc" maxlength="120" placeholder="Who they are, e.g. late 30s nurse, tired but brave" aria-label="Character 2 description"><select class="cvoice" aria-label="Character 2 voice"><option value="">Any voice</option><option value="British, warm">British, warm</option><option value="Northern English">Northern English</option><option value="London">London</option><option value="Scottish">Scottish</option><option value="Welsh">Welsh</option><option value="Irish">Irish</option><option value="American">American</option><option value="Australian">Australian</option><option value="South Asian">South Asian</option><option value="Caribbean">Caribbean</option><option value="West African">West African</option><option value="Older, gravelly">Older, gravelly</option><option value="Young, bright">Young, bright</option><option value="Deep and calm">Deep and calm</option><option value="Soft and quiet">Soft and quiet</option></select></div><div class="crow"><input class="cname" maxlength="30" placeholder="Name" aria-label="Character 3 name"><input class="cdesc" maxlength="120" placeholder="Who they are, e.g. late 30s nurse, tired but brave" aria-label="Character 3 description"><select class="cvoice" aria-label="Character 3 voice"><option value="">Any voice</option><option value="British, warm">British, warm</option><option value="Northern English">Northern English</option><option value="London">London</option><option value="Scottish">Scottish</option><option value="Welsh">Welsh</option><option value="Irish">Irish</option><option value="American">American</option><option value="Australian">Australian</option><option value="South Asian">South Asian</option><option value="Caribbean">Caribbean</option><option value="West African">West African</option><option value="Older, gravelly">Older, gravelly</option><option value="Young, bright">Young, bright</option><option value="Deep and calm">Deep and calm</option><option value="Soft and quiet">Soft and quiet</option></select></div></details>
    <div id="planArea" hidden>
     <p class="logl" id="sheetLog" hidden></p>
     <p class="note" id="contentNote" hidden style="margin-top:8px"></p>
@@ -488,7 +498,11 @@ const show=g=>{
 };
 const langBox=()=>{const fl=$('genre').value==='foreign',other=fl&&$('langSel').value==='other';$('langSel').hidden=!fl;$('subSel').hidden=!fl;$('askRow').classList.toggle('four',fl);$('lang').hidden=!other;$('lang').required=other;};
 const getLang=()=>$('langSel').value==='other'?$('lang').value.trim():$('langSel').value;
-const storyKind=()=>$('genre').value==='foreign'&&$('subSel').value?{details:{'Kind of story':$('subSel').value}}:{};
+const castDetails=()=>{const rows=[...document.querySelectorAll('#castBox .crow')].map(r=>[r.querySelector('.cname').value.trim(),r.querySelector('.cdesc').value.trim(),r.querySelector('.cvoice').value]).filter(r=>r[0]||r[1]);
+ return rows.length?{'Cast (use these characters, names and voices)':rows.map(([n,d,v])=>(n||'Unnamed')+(d?' – '+d:'')+(v?' – voice: '+v:'')).join('; ')}:{};};
+const storyKind=()=>{const d={...($('genre').value==='foreign'&&$('subSel').value?{'Kind of story':$('subSel').value}:{}),...castDetails()};return Object.keys(d).length?{details:d}:{};};
+const syncCast=()=>{$('castBox').hidden=$('sheetMake').hidden||$('lenPick').hidden;};
+['sheetMake','lenPick'].forEach(id=>new MutationObserver(syncCast).observe(document.getElementById(id),{attributes:true,attributeFilter:['hidden']}));
 $('langSel').addEventListener('change',()=>{if($('langSel').value==='__back'){$('langSel').value='Spanish';$('genre').value='auto';langBox();return;}langBox();if($('langSel').value==='other')$('lang').focus();});
 // Languages: each poster is a language; picking one sets the film's language and takes you to the idea box.
 const pickLanguage=l=>{$('genre').value='foreign';const known=[...$('langSel').options].some(o=>o.value===l);$('langSel').value=known?l:'other';if(!known)$('lang').value=l;langBox();$('top').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('prompt').focus(),400);};
@@ -542,7 +556,7 @@ const openFilm=(f,make)=>{
  $('sheetImg').src=photo(f);$('sheetTitle').textContent=f[0];
  $('sheetMeta').innerHTML=`<span class="new">New tonight</span><span class="mins">${lenShort(minutes)}</span><span class="box">${rating[f[1]]}</span><span>${ALLG[f[1]]}</span>${f[9]?`<span>${esc(f[9])}</span>`:''}`;
  const pr=f[2].trim();$('sheetPremise').textContent=pr.length>280?pr.slice(0,280).replace(/\s+\S*$/,'')+'…':pr.replace(/\.$/,'')+'.';
- pvRows=null;$('tropeMsg').after($('lenPick'));$('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('creditBtn').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
+ pvRows=null;$('tropeMsg').after($('lenPick'));$('lenPick').after($('castBox'));syncCast();$('planArea').hidden=true;$('sheetMake').hidden=false;$('lenPick').hidden=false;$('payForm').hidden=true;$('creditBtn').hidden=true;$('sheetLog').hidden=true;$('contentNote').hidden=true;$('payMsg').textContent='';
  $('sheetWatch').hidden=true;$('tropeMsg').hidden=true;$('sheetMake').lastChild.textContent='Make it';$('sheetVid')?.remove();$('sheetImg').hidden=false;
  $('sheet').hidden=false;document.body.style.overflow='hidden';$('closeSheet').focus();
  if(make)makeFilm();
@@ -579,7 +593,7 @@ const makePreview=async f=>{
  $('progText').textContent='Writing your story… this takes about 20 seconds';
  $('progBar').style.transition='width 20s linear';requestAnimationFrame(()=>$('progBar').style.width='90%');
  try{
-  const r=await fetch(API+'/previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:f[2],genre:f[1],minutes,...(f[9]?{language:f[9]}:{}),...(f[1]==='foreign'?storyKind():{}),...faceBody()})});
+  const r=await fetch(API+'/previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:f[2],genre:f[1],minutes,...(f[9]?{language:f[9]}:{}),...storyKind(),...faceBody()})});
   const pv=await r.json();if(!r.ok)throw new Error(pv.detail||'error');
   if(current!==f)return;
   preview=pv;$('progBar').style.transition='width .3s';$('progBar').style.width='100%';
