@@ -172,6 +172,7 @@ footer ul{list-style:none;margin:16px 0 24px;padding:0;display:flex;flex-wrap:wr
 .myf article{background:#222;border-radius:6px;padding:16px}
 .myf h3{font-size:20px;margin-bottom:6px}
 .myf video{width:100%;border-radius:4px;margin-top:10px;background:#000}
+.myf .fb{margin-top:14px;display:grid;gap:8px}.myf .fb label{font-size:14px;color:#cfcfcf}.myf .fb textarea{width:100%;box-sizing:border-box;background:#141414;color:#fff;border:1px solid #444;border-radius:4px;padding:10px;font:inherit;font-size:15px;resize:vertical}.myf .fb .dl{justify-self:start}
 .myf .offer{font-size:13px;color:#cfcfcf;margin:8px 0 0}.myf .offer b{color:var(--pink)}
 .myf .dl{display:inline-block;border:0;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:10px;color:#fff;background:var(--pink);padding:10px 16px;border-radius:4px;text-decoration:none;font-weight:600}
 .acct{padding:56px clamp(16px,4vw,48px) 32px}
@@ -629,7 +630,8 @@ const loadFilms=async()=>{
  const rows=await Promise.all(l.map(x=>fetch(`${API}/orders/${x.id}`).then(r=>r.ok?r.json():null).catch(()=>null)));
  $('myFilms').innerHTML=l.map((x,i)=>{const o=rows[i];if(o&&!o.film_ready&&o.status!=='failed')busy=true;
   const dl=o?.download?.open?(o.download.free?`<a class="dl" href="${API}/films/${x.id}/download" download>Download free</a><p class="offer"><b>Launch offer:</b> downloads are free for a limited time. Keep your film and share it anywhere.</p>`:`<a class="dl" href="${API}/films/${x.id}/download" download>Download</a>`):`<button type="button" class="dl" data-buy="${esc(x.id)}">Download to keep · £${((o?.download?.price_pence||299)/100).toFixed(2)}</button>`;
-  const v=o?.film_ready?`<video controls controlslist="nodownload" preload="metadata" src="${API}/films/${x.id}/video"></video>${dl}`:'';
+  const fb=`<form class="fb" data-fb="${esc(x.id)}"><label for="fb_${esc(x.id)}">Spotted anything that looks wrong? Tell us and we’ll fix it for future films.</label><textarea id="fb_${esc(x.id)}" maxlength="2000" rows="2" placeholder="e.g. her phone swaps hands at the door"></textarea><button type="submit" class="dl">Send</button></form>`;
+  const v=o?.film_ready?`<video controls controlslist="nodownload" preload="metadata" src="${API}/films/${x.id}/video"></video>${dl}${fb}`:'';
   return `<article><h3>${esc(o?.title||x.title)}</h3><div class="status">${lenShort(x.minutes||(o?.seconds||60)/60)} · ${o?esc(statusText(o)):'Checking…'}</div>${o&&!o.film_ready&&o.status!=='failed'&&o.paid?`<button type="button" class="dl" data-wait="${esc(x.id)}">See progress</button>`:''}${v}</article>`;}).join('');
  clearTimeout(filmsTimer);if(busy&&!$('filmsSheet').hidden)filmsTimer=setTimeout(loadFilms,15000);
 };
@@ -671,6 +673,12 @@ $('myFilms').addEventListener('click',async e=>{const b=e.target.closest('[data-
  b.disabled=true;b.textContent='Opening secure payment…';
  try{const r=await fetch(`${API}/films/${b.dataset.buy}/download`,{method:'POST'});const c=await r.json();if(!r.ok)throw new Error(c.detail);location.href=c.checkout_url;}
  catch{b.disabled=false;b.textContent='Sorry, that didn’t open. Tap to try again.';}});
+$('myFilms').addEventListener('submit',async e=>{const f=e.target.closest('[data-fb]');if(!f)return;e.preventDefault();
+ const t=f.querySelector('textarea'),b=f.querySelector('button');if(t.value.trim().length<3){t.focus();return;}
+ b.disabled=true;b.textContent='Sending…';
+ try{const r=await fetch(`${API}/films/${f.dataset.fb}/feedback`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t.value.trim()})});
+  if(!r.ok&&r.status!==429)throw 0;f.innerHTML='<p class="offer"><b>Thank you.</b> Your note goes straight to our film team.</p>';}
+ catch{b.disabled=false;b.textContent='Sorry, try again';}});
 $('filmsSheet').addEventListener('click',e=>{if(e.target===$('filmsSheet'))closeFilms();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('filmsSheet').hidden)closeFilms();});
 if(API){document.querySelector('header .join').hidden=true;if(saved().length)showMy();$('openSignup').textContent=session()?'Account':'Sign in';
