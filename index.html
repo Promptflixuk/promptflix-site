@@ -90,6 +90,7 @@ h1{font-size:clamp(44px,7vw,72px)}
 .faq summary::after{content:"+";font-size:32px;line-height:1;font-weight:300;flex:none;width:1em;text-align:center}
 .faq details[open] summary::after{content:"×"}
 .faq details p{margin:0;padding:18px 24px 22px;font-size:17px;border-top:1px solid var(--bg)}
+.faq .fine{display:block;margin-top:8px;font-size:12px;line-height:1.4;color:var(--dim)}
 .cta{text-align:center;padding-bottom:64px}
 .cta p{font-size:18px;margin:0 0 14px}
 .cta form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:640px;margin:0 auto}
@@ -515,7 +516,7 @@ $('genre').addEventListener('change',()=>{const v=$('genre').value;langBox();
 
 const faq=[
  ['What is PromptFlix?','You describe a film you’d like to watch, and PromptFlix writes it, films it with AI and adds voices and music. You get a short film made just for you.'],
- ['How long are the films?','Pick a 30-second, 1-minute, 3-minute or 10-minute film. 30-minute films are coming soon.'],
+ ['How long are the films?','Pick a 30-second, 1-minute, 3-minute or 10-minute film. 30-minute films are coming soon.<small class="fine">Lengths include a 2-second PromptFlix title at the start and 2 seconds of black at the end.</small>'],
  ['What do I need to tell it?','As much or as little as you like. A single line works; the more you say about the setting, the characters and how it should end, the less it has to guess.'],
  ['Which genres can I pick?','Horror, thriller, comedy, romance, sci-fi, drama, action, mystery, fantasy and anime (hand-drawn animation). Each follows the shape that genre is known for. Pick Languages to have your film spoken in Spanish, Urdu, Polish or any language you like.'],
  ['Can I have my film in another language?','Yes. Pick Foreign language and type any language you like. The characters speak it, and English subtitles are added so anyone can follow. Widely spoken languages sound the most natural.'],
